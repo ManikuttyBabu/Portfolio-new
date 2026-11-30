@@ -22,30 +22,40 @@
   <!-- Custom Stylesheet -->
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   
 
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="css/skills-chart.css">
   <link rel="stylesheet" href="css/guestbook.css">
-  <link rel="stylesheet" href="css/snake-game.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/premium.css">
 
 </head>
 
 <body>
   
-  <section class="loading-section">
-    <div class="loading">
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
-        <div class="loading__square"></div>
+  <!-- Custom QA Test Engineer loader -->
+  <section class="qa-loader" id="qa-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="qa-loader__stage" aria-hidden="true">
+      <div class="qa-loader__ring"></div>
+      <div class="qa-loader__orbit">
+        <span class="qa-orbit-dot" style="--i:0"><i class="fas fa-bug"></i></span>
+        <span class="qa-orbit-dot" style="--i:1"><i class="fas fa-tachometer-alt"></i></span>
+        <span class="qa-orbit-dot" style="--i:2"><i class="fas fa-vial"></i></span>
+        <span class="qa-orbit-dot" style="--i:3"><i class="fas fa-check-double"></i></span>
+        <span class="qa-orbit-dot" style="--i:4"><i class="fas fa-search"></i></span>
+        <span class="qa-orbit-dot" style="--i:5"><i class="fas fa-shield-alt"></i></span>
+      </div>
+      <div class="qa-loader__core">
+        <i class="fas fa-clipboard-check"></i>
+      </div>
     </div>
-</section>
+    <div class="qa-loader__brand">Manikutty&nbsp;Babu<span>QA</span></div>
+    <div class="qa-loader__msg" id="qa-loader-msg">Initializing Quality Checks…</div>
+    <div class="qa-loader__bar"><span></span></div>
+  </section>
 
   <!-- Header -->
 <section class="main-sc" id="home">
@@ -56,7 +66,7 @@
     <nav class="nav">
       <div class="navigation container">
         <div class="logo">
-          <a href="#home" aria-label="Mani home"><h1>MA<span></span></h1></a>
+          <a href="#home" aria-label="Mani home"><h1>MA<span>NI</span></h1></a>
         </div>
     
         <div class="menu" id="navigation-menu">
@@ -71,9 +81,10 @@
             <li class="nav-item">
               <a href="#home" class="nav-link scroll-link">Home</a>
               <a href="#about" class="nav-link scroll-link">About</a>
+              <a href="#expertise" class="nav-link scroll-link">Expertise</a>
+              <a href="#experience" class="nav-link scroll-link">Experience</a>
               <a href="#services" class="nav-link scroll-link">Projects</a>
               <a href="#skills" class="nav-link scroll-link">Skills</a>
-              <!-- <a href="#teams" class="nav-link scroll-link">Teams</a> -->
               <a href="#contact" class="nav-link scroll-link">Contact</a>
             </li>
           </ul>
@@ -89,9 +100,9 @@
       <span class="arrow">↑</span>
       <span class="hint-text">press here!<br> if you're bored    </span>
     </div>
-    <a href="https://eyesofnydh.netlify.app/" target="_blank" rel="noopener noreferrer">
-      <img 
-        class="character" 
+    <a href="#myr-dino-game" aria-label="Play the dino game">
+      <img
+        class="character"
         src="images/optimized/Picsart-25-04-24-20-42-39-557.webp"
         alt="Peeking Character"
         id="peekImage" width="1000" height="1000" decoding="async" loading="lazy">
@@ -101,9 +112,8 @@
   
   
   <div class="chara">
-    
-    <!-- Header Image  -->
-     <!-- Floating Glassy Symbols -->
+
+    <!-- Floating Glassy Symbols -->
   <div class="floating-symbol" style="left: 5%; animation-delay: 0s;">{ }</div>
   <div class="floating-symbol" style="left: 15%; animation-delay: 1.5s;">&lt; &gt;</div>
   <div class="floating-symbol" style="left: 25%; animation-delay: 3s;">code</div>
@@ -114,26 +124,34 @@
   <div class="floating-symbol" style="left: 75%; animation-delay: 5s;">{ }</div>
   <div class="floating-symbol" style="left: 85%; animation-delay: 3.5s;">&lt;code&gt;</div>
 
-  <nav class="hero-roles" aria-label="Testing specializations">
-    <span class="hero-roles-title">Testing<br>Engineer</span>
-    <a href="#automation-testing">Automation Tester</a>
-    <a href="#performance-testing">Performance Tester</a>
-    <a href="#manual-testing">Manual Tester</a>
-  </nav>
-  <div class="side-text right-text">&lt;coder&gt;<br></div>
-  <div class="side-text right1">noobie<br></div>
-    <!-- Hero  -->
-    <img src="images/Main Image.png" alt="Character" class="character1" width="1800" height="1800" decoding="async" fetchpriority="high">
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Software Test Engineer</p>
+    <h1 class="hero-headline">
+      <span class="hero-headline-lead">Performance Testing</span>
+      <span class="hero-headline-sub">focused QA Engineer</span>
+    </h1>
+    <p class="hero-intro">
+      I'm passionate about building reliable, scalable and high-performing digital experiences.
+      My focus is <strong>Performance Testing</strong> &mdash; finding bottlenecks and keeping
+      applications stable under pressure &mdash; backed by Manual, Functional and Automation testing.
+    </p>
+    <div class="hero-tags" aria-label="Specializations">
+      <span class="hero-tag hero-tag--primary">Performance Testing</span>
+      <span class="hero-tag">Manual &amp; Functional</span>
+      <span class="hero-tag">Automation</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#services" class="hero-btn hero-btn--primary">View Projects</a>
+      <a href="https://drive.google.com/file/d/1r3_VVsoKEG_nPOZeCTxQo4-RGZuAukll/view?usp=sharing" class="hero-btn hero-btn--ghost" target="_blank" rel="noopener noreferrer">Download Resume</a>
+      <a href="#contact" class="hero-btn hero-btn--ghost">Contact Me</a>
+    </div>
+  </div>
+    <span class="avatar-glow" aria-hidden="true"></span>
+    <img src="images/Main Image.png" alt="Manikutty Babu, Software Test Engineer" class="character1" width="1800" height="1800" decoding="async" fetchpriority="high">
 
-    <!-- <div class="hero">
-      <h3>Hello, my name is</h3>
-      <h1>Manikutty Babu </h1>
-      <h4>And I'm a <span id="type1" class="typeit"></span></h4>
-      <a href="#contact">Hire me</a>
-    </div>  -->
     <div class="iconsss">
       <span><a href="https://www.linkedin.com/in/Mani-narayanan/" aria-label="linkedin"><i class="fab fa-linkedin"></i></a></span>
-      <span><a href="https://www.github.com/eyesonydh" aria-label="github"><i class="fab fa-github"></i></a></span>
+      <span><a href="https://www.github.com/eyesofnydh" target="_blank" rel="noopener noreferrer" aria-label="github"><i class="fab fa-github"></i></a></span>
       <span><a href="https://www.instagram.com/nidh._i_/" target="_blank" rel="noopener noreferrer" aria-label="instagram"><i class="fab fa-instagram"></i></a></span>
     </div>
 
@@ -150,22 +168,32 @@
     </div>
 
     <div class="about-center container">
-      <div class="left" data-aos="fade-right" data-aos-duration="1500">
-        <img src="images/optimized/about1.webp" alt="" width="1000" height="1000" decoding="async" loading="lazy">
+      <div class="left" data-aos="fade-right" data-aos-duration="1200">
+        <div class="ab-photo">
+          <img src="images/optimized/about1.webp" alt="Manikutty Babu, Software Test Engineer" width="1000" height="1000" decoding="async" loading="lazy">
+          <span class="ab-photo-badge"><i class="fas fa-clipboard-check"></i> QA Engineer</span>
+        </div>
       </div>
-      <div class="right" data-aos="fade-left" data-aos-duration="1500">
-        <h1>I'm Mani a <span id="type2" class="typeit">Quality Analyst</span></h1>
-        <p style="color: beige">
-           
-          I'm currently working as a Quality Analyst, making sure products are reliable and work smoothly. 
-          I'm also a newbie in coding, learning and growing every day.
-          When I'm not testing or learning to code, you’ll find me cooking, gardening, or working out at the park. </p>
-          
-        <!-- <a href="https://drive.google.com/file/d/1r3_VVsoKEG_nPOZeCTxQo4-RGZuAukll/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn">View CV</a> -->
-        <button id="box123-knowMoreBtn" class="premium-btn-1">Know more</button>
-
-
-          
+      <div class="right" data-aos="fade-left" data-aos-duration="1200">
+        <p class="ab-eyebrow"><span class="ab-eyebrow-dot"></span> Get to know me</p>
+        <h1 class="ab-heading">I'm Mani, a <span id="type2" class="typeit">Software Test Engineer</span></h1>
+        <p class="ab-lead">
+          I'm a Software Test Engineer who enjoys making sure products are reliable, fast and genuinely
+          pleasant to use. My main focus is <strong>Performance Testing</strong> &mdash; understanding how
+          applications hold up under pressure &mdash; backed by hands-on Manual, Functional and Automation testing.
+        </p>
+        <p class="ab-lead">
+          I work closely with developers in Agile teams, turning tricky edge cases into clear, reproducible
+          bug reports. I'm also continuously sharpening my coding and automation skills. Away from the
+          keyboard, you'll find me cooking, gardening or working out at the park.
+        </p>
+        <ul class="ab-highlights">
+          <li><i class="fas fa-tachometer-alt"></i> Performance Testing focused</li>
+          <li><i class="fas fa-vial"></i> Manual &amp; Functional</li>
+          <li><i class="fas fa-robot"></i> Growing in Automation</li>
+          <li><i class="fas fa-users"></i> Agile team player</li>
+        </ul>
+        <button id="box123-knowMoreBtn" class="premium-btn-1 ab-btn">Know more <span aria-hidden="true">&rarr;</span></button>
       </div>
     </div>
   </section>
@@ -192,11 +220,6 @@
           <p>Java · SQL · JavaScript · HTML/CSS · React · Jira · Selenium · Postman</p>
         </div>
 
-        <!-- <div class="box123-section">
-          <h4>🎨 Snapshot</h4>
-          <img src="images/optimized/nidhi.webp" alt="Mani's Profile Visual" style="width:100%; border-radius: 10px; margin-top: 10px;" width="876" height="1000" decoding="async" loading="lazy">
-        </div> -->
-
         <div class="box123-section">
           <h4>🎯 Fun Facts</h4>
           <p>🐶 Dog person · 📸 Photographer (@eyesofnydh) ·  🎮 Gamer · 170cm tall  </p>
@@ -215,131 +238,258 @@
   </div>
 </div>
 
-  <!-- Testing Specializations -->
+  <!-- Testing Expertise — Prioritised Specialisation Carousel -->
+  <section class="section expertise" id="expertise">
+    <div class="title">
+      <h1>Testing <span>Expertise</span></h1>
+    </div>
+    <p class="expertise-intro container">
+      My specialisations in priority order &mdash; led by Performance Testing, my core focus.
+    </p>
 
-  <!-- 01 · Automation Tester -->
-  <section class="testing-big" id="automation-testing">
-    <div class="testing-big-bg">01</div>
-    <div class="testing-big-wrap">
-      <div class="testing-big-head">
-        <span class="testing-big-index">01</span>
-        <span class="testing-big-kicker">Testing Engineer</span>
+    <div class="xp-orbital" id="xp-orbital">
+      <!-- Orbital selector -->
+      <div class="xp-orbit-stage" role="tablist" aria-label="Choose a testing specialisation">
+        <span class="xp-ring xp-ring--outer" aria-hidden="true"></span>
+        <span class="xp-ring xp-ring--mid" aria-hidden="true"></span>
+        <span class="xp-orbit-glow" aria-hidden="true"></span>
+
+        <button type="button" class="xp-node is-center" role="tab" data-key="performance" id="xp-node-performance" aria-controls="xp-detail-performance" aria-selected="true">
+          <span class="xp-node-rank">01</span>
+          <span class="xp-node-icon"><i class="fas fa-tachometer-alt"></i></span>
+          <span class="xp-node-label">Performance</span>
+        </button>
+        <button type="button" class="xp-node is-orbit-a" role="tab" data-key="manual" id="xp-node-manual" aria-controls="xp-detail-manual" aria-selected="false" tabindex="-1">
+          <span class="xp-node-rank">02</span>
+          <span class="xp-node-icon"><i class="fas fa-clipboard-check"></i></span>
+          <span class="xp-node-label">Manual</span>
+        </button>
+        <button type="button" class="xp-node is-orbit-b" role="tab" data-key="automation" id="xp-node-automation" aria-controls="xp-detail-automation" aria-selected="false" tabindex="-1">
+          <span class="xp-node-rank">03</span>
+          <span class="xp-node-icon"><i class="fas fa-robot"></i></span>
+          <span class="xp-node-label">Automation</span>
+        </button>
       </div>
-      <h2 class="testing-big-title">Automation <span>Tester</span></h2>
-      <p class="testing-big-lead">
-        I design and maintain automated test frameworks that run on every build, so regressions
-        are caught in minutes instead of days. Stable, repeatable coverage across web apps and APIs.
-      </p>
-      <div class="testing-big-grid">
-        <div class="testing-feature">
-          <h3>Framework design</h3>
-          <p>Page Object Model suites in Selenium + TestNG that stay readable and easy to extend.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>API automation</h3>
-          <p>Automated REST checks with Postman &amp; Rest Assured wired into the pipeline.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>CI integration</h3>
-          <p>Tests triggered on every push, with clear pass/fail reports for the team.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>Cross-browser</h3>
-          <p>Parallel runs across Chrome, Firefox and Edge to catch browser-specific bugs.</p>
-        </div>
+
+      <!-- Detail panel (content updates with the selected specialisation) -->
+      <div class="xp-panel" id="xp-panel">
+
+        <article class="xp-detail is-active" id="xp-detail-performance" role="tabpanel" aria-labelledby="xp-node-performance" data-key="performance" tabindex="0">
+          <div class="xp-card">
+            <div class="xp-card-head">
+              <span class="xp-priority xp-priority--1">Priority 1 · Main specialisation</span>
+              <span class="xp-icon"><i class="fas fa-tachometer-alt"></i></span>
+            </div>
+            <h2 class="xp-title">Performance Testing</h2>
+            <p class="xp-desc">
+              I enjoy understanding how applications behave under pressure. From simulating concurrent
+              users to analysing response times and identifying performance bottlenecks, I focus on
+              ensuring applications remain stable, responsive and reliable even under demanding workloads.
+            </p>
+            <div class="xp-columns">
+              <div class="xp-col">
+                <h3 class="xp-col-title">What I focus on</h3>
+                <ul class="xp-chips">
+                  <li>Load Testing</li>
+                  <li>Stress Testing</li>
+                  <li>Spike Testing</li>
+                  <li>Endurance Testing</li>
+                  <li>Scalability Testing</li>
+                  <li>Response Time Analysis</li>
+                  <li>Throughput Analysis</li>
+                  <li>Bottleneck Identification</li>
+                  <li>Distributed Load Testing</li>
+                </ul>
+              </div>
+              <div class="xp-col">
+                <h3 class="xp-col-title">Tools</h3>
+                <ul class="xp-tools">
+                  <li>Apache JMeter</li>
+                  <li>BlazeMeter</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp-detail" id="xp-detail-manual" role="tabpanel" aria-labelledby="xp-node-manual" data-key="manual" tabindex="0" hidden>
+          <div class="xp-card">
+            <div class="xp-card-head">
+              <span class="xp-priority xp-priority--2">Priority 2</span>
+              <span class="xp-icon"><i class="fas fa-clipboard-check"></i></span>
+            </div>
+            <h2 class="xp-title">Manual &amp; Functional Testing</h2>
+            <p class="xp-desc">
+              I believe quality starts with understanding how users interact with a product. I focus on
+              validating functionality, exploring different scenarios, identifying inconsistencies, and
+              ensuring every feature works as expected across devices and browsers.
+            </p>
+            <div class="xp-columns">
+              <div class="xp-col">
+                <h3 class="xp-col-title">What I focus on</h3>
+                <ul class="xp-chips">
+                  <li>Functional Testing</li>
+                  <li>Regression Testing</li>
+                  <li>Smoke Testing</li>
+                  <li>Sanity Testing</li>
+                  <li>Exploratory Testing</li>
+                  <li>Integration Testing</li>
+                  <li>System Testing</li>
+                  <li>UAT</li>
+                  <li>Cross-browser Testing</li>
+                  <li>Mobile Application Testing</li>
+                  <li>Accessibility Testing</li>
+                </ul>
+              </div>
+              <div class="xp-col">
+                <h3 class="xp-col-title">Tools</h3>
+                <ul class="xp-tools">
+                  <li>Jira</li>
+                  <li>Xray</li>
+                  <li>BrowserStack</li>
+                  <li>Postman</li>
+                  <li>JAWS Screen Reader</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp-detail" id="xp-detail-automation" role="tabpanel" aria-labelledby="xp-node-automation" data-key="automation" tabindex="0" hidden>
+          <div class="xp-card">
+            <div class="xp-card-head">
+              <span class="xp-priority xp-priority--3">Priority 3</span>
+              <span class="xp-icon"><i class="fas fa-robot"></i></span>
+            </div>
+            <h2 class="xp-title">Automation Testing</h2>
+            <p class="xp-desc">
+              I am continuously expanding my automation skills to make testing more efficient and
+              repeatable. I enjoy converting repetitive test scenarios into automated scripts and
+              exploring ways to improve test coverage while reducing manual effort.
+            </p>
+            <div class="xp-columns">
+              <div class="xp-col">
+                <h3 class="xp-col-title">What I focus on</h3>
+                <ul class="xp-chips">
+                  <li>UI Test Automation</li>
+                  <li>Test Script Development</li>
+                  <li>Test Execution</li>
+                  <li>Regression Automation</li>
+                  <li>Test Maintenance</li>
+                  <li>Basic Automation Framework Understanding</li>
+                </ul>
+              </div>
+              <div class="xp-col">
+                <h3 class="xp-col-title">Tools</h3>
+                <ul class="xp-tools">
+                  <li>Katalon Studio</li>
+                  <li>Playwright with Python <span class="xp-note">(learning &amp; developing)</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
-      <ul class="testing-tools">
-        <li>Selenium</li>
-        <li>Java</li>
-        <li>TestNG</li>
-        <li>Rest Assured</li>
-        <li>Postman</li>
-        <li>Git</li>
-      </ul>
+
+      <p class="xp-orbital-hint"><i class="fas fa-hand-pointer"></i> Tap a specialisation to explore it &middot; swipe the panel on mobile</p>
     </div>
   </section>
 
-  <!-- 02 · Performance Tester -->
-  <section class="testing-big alt" id="performance-testing">
-    <div class="testing-big-bg">02</div>
-    <div class="testing-big-wrap">
-      <div class="testing-big-head">
-        <span class="testing-big-index">02</span>
-        <span class="testing-big-kicker">Testing Engineer</span>
-      </div>
-      <h2 class="testing-big-title">Performance <span>Tester</span></h2>
-      <p class="testing-big-lead">
-        I push applications to their limits to find out how they behave under real traffic —
-        measuring response times, throughput and stability so nothing falls over at peak load.
-      </p>
-      <div class="testing-big-grid">
-        <div class="testing-feature">
-          <h3>Load &amp; stress</h3>
-          <p>Simulated concurrent users with JMeter to expose bottlenecks before customers do.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>Benchmarking</h3>
-          <p>Baseline metrics for response time, throughput and error rate across releases.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>Monitoring</h3>
-          <p>Live dashboards to watch CPU, memory and latency while tests run.</p>
-        </div>
-        <div class="testing-feature">
-          <h3>Reporting</h3>
-          <p>Clear, visual reports that turn raw numbers into decisions the team can act on.</p>
-        </div>
-      </div>
-      <ul class="testing-tools">
-        <li>JMeter</li>
-        <li>Load Testing</li>
-        <li>Stress Testing</li>
-        <li>Grafana</li>
-        <li>Metrics</li>
-        <li>Reports</li>
-      </ul>
-    </div>
-  </section>
 
-  <!-- 03 · Manual Tester -->
-  <section class="testing-big" id="manual-testing">
-    <div class="testing-big-bg">03</div>
-    <div class="testing-big-wrap">
-      <div class="testing-big-head">
-        <span class="testing-big-index">03</span>
-        <span class="testing-big-kicker">Testing Engineer</span>
+  <!-- Career Journey -->
+  <section class="section journey" id="experience">
+    <div class="title">
+      <h1>Career <span>Journey</span></h1>
+    </div>
+    <p class="journey-intro container">
+      From trainee to Test Engineer &mdash; the road I've travelled through QA, growing with every milestone.
+    </p>
+
+    <div class="roadmap" id="roadmap">
+      <div class="road" aria-hidden="true">
+        <span class="road-fill"></span>
+        <span class="road-spark"></span>
       </div>
-      <h2 class="testing-big-title">Manual <span>Tester</span></h2>
-      <p class="testing-big-lead">
-        Before automation comes understanding. I explore the product like a real user, write
-        detailed test cases and file bug reports developers can actually reproduce and fix fast.
-      </p>
-      <div class="testing-big-grid">
-        <div class="testing-feature">
-          <h3>Test case design</h3>
-          <p>Structured, traceable test cases mapped to every requirement and edge case.</p>
+
+      <!-- Milestone 1 — Experion (with internal progression) -->
+      <article class="milestone milestone--left" data-exp="experion">
+        <span class="ms-pin"><i class="fas fa-map-marker-alt"></i></span>
+        <div class="ms-card" role="button" tabindex="0" aria-haspopup="dialog" data-exp="experion">
+          <div class="ms-top">
+            <span class="ms-logo">EX</span>
+            <div class="ms-id">
+              <h3 class="ms-company">Experion Technologies</h3>
+              <p class="ms-role">Test Engineer</p>
+            </div>
+          </div>
+          <div class="ms-meta">
+            <span><i class="fas fa-calendar-alt"></i> Dec 2022 &ndash; Sep 2025</span>
+            <span><i class="fas fa-map-marker-alt"></i> Technopark, Trivandrum</span>
+          </div>
+          <div class="ms-grow" aria-label="Career progression">
+            <span class="grow-step"><i class="fas fa-graduation-cap"></i> Trainee</span>
+            <i class="fas fa-chevron-right grow-arrow" aria-hidden="true"></i>
+            <span class="grow-step"><i class="fas fa-user-check"></i> Associate TE</span>
+            <i class="fas fa-chevron-right grow-arrow" aria-hidden="true"></i>
+            <span class="grow-step grow-step--top"><i class="fas fa-briefcase"></i> Test Engineer</span>
+          </div>
+          <ul class="ms-points">
+            <li>Executed 200+ test cases per sprint across EdTech &amp; Healthcare web and mobile apps.</li>
+            <li>Built 50+ Katalon regression scripts; ran JMeter/BlazeMeter load tests (100&ndash;500 users).</li>
+          </ul>
+          <span class="ms-more">View more <i class="fas fa-arrow-right"></i></span>
         </div>
-        <div class="testing-feature">
-          <h3>Exploratory testing</h3>
-          <p>Hands-on sessions that uncover the bugs scripted tests tend to miss.</p>
+      </article>
+
+      <!-- Milestone 2 — Stackatronix (designation & dates are placeholders to confirm) -->
+      <article class="milestone milestone--right" data-exp="stackatronix">
+        <span class="ms-pin"><i class="fas fa-map-marker-alt"></i></span>
+        <div class="ms-card" role="button" tabindex="0" aria-haspopup="dialog" data-exp="stackatronix">
+          <div class="ms-top">
+            <span class="ms-logo">ST</span>
+            <div class="ms-id">
+              <h3 class="ms-company">Stackatronix Technologies</h3>
+              <!-- TODO: confirm actual designation -->
+              <p class="ms-role">Software Test Engineer</p>
+            </div>
+            <span class="ms-mode"><i class="fas fa-wifi"></i> Remote</span>
+          </div>
+          <div class="ms-meta">
+            <span><i class="fas fa-utensils"></i> Restaurant Management / POS</span>
+          </div>
+          <ul class="ms-points">
+            <li>Functional testing of POS workflows &mdash; order creation, modifications, billing, payments &amp; status updates.</li>
+            <li>Validated menu config, pricing, discounts, tax calculations &amp; inventory workflows.</li>
+          </ul>
+          <span class="ms-more">View more <i class="fas fa-arrow-right"></i></span>
         </div>
-        <div class="testing-feature">
-          <h3>Bug reporting</h3>
-          <p>Clear reproduction steps, severity and evidence logged in Jira.</p>
+      </article>
+
+      <!-- Milestone 3 — Webandcrafts (current) -->
+      <article class="milestone milestone--left milestone--current" data-exp="webandcrafts">
+        <span class="ms-pin ms-pin--current"><i class="fas fa-map-marker-alt"></i></span>
+        <div class="ms-card ms-card--current" role="button" tabindex="0" aria-haspopup="dialog" data-exp="webandcrafts">
+          <span class="ms-badge"><i class="fas fa-circle"></i> Current</span>
+          <div class="ms-top">
+            <span class="ms-logo">WC</span>
+            <div class="ms-id">
+              <h3 class="ms-company">Webandcrafts</h3>
+              <p class="ms-role">Test Engineer</p>
+            </div>
+            <span class="ms-mode"><i class="fas fa-building"></i> On-site</span>
+          </div>
+          <div class="ms-meta">
+            <span><i class="fas fa-calendar-alt"></i> Sep 2026 &ndash; Present</span>
+            <span><i class="fas fa-map-marker-alt"></i> Infopark, Kochi</span>
+          </div>
+          <ul class="ms-points">
+            <li>Accessibility testing of the RBI website with JAWS &mdash; keyboard navigation &amp; screen-reader interactions.</li>
+            <li>Functional testing of Shopify-based websites &mdash; workflows, functionality &amp; interface behaviour.</li>
+          </ul>
+          <span class="ms-more">View more <i class="fas fa-arrow-right"></i></span>
         </div>
-        <div class="testing-feature">
-          <h3>Agile QA</h3>
-          <p>Testing woven into every sprint, working side by side with developers.</p>
-        </div>
-      </div>
-      <ul class="testing-tools">
-        <li>Jira</li>
-        <li>Test Cases</li>
-        <li>Exploratory</li>
-        <li>Agile</li>
-        <li>SDLC</li>
-        <li>Bug Tracking</li>
-      </ul>
+      </article>
     </div>
   </section>
 
@@ -353,90 +503,112 @@
           <h1>My <span>Projects</span><span class="bg-text"></span></h1>
       </div>
       <p class="port-text">
-        <span style="color:rgb(255, 255, 255)">Here is some of my Projects that I've done in various programming languages.</span>
+        <span style="color:rgb(255, 255, 255)">A selection of products I've built and tested &mdash; each one a chance to validate functionality, explore edge cases and keep quality high.</span>
       </p>
-      <div class="portfolios">
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--1.webp" alt="" width="630" height="416" decoding="async" loading="lazy">
+      <div class="proj-grid">
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="block-ballet">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--1.webp" alt="Block Ballet e-voting platform" width="630" height="416" decoding="async" loading="lazy">
+                  <span class="proj-cat">Web Application</span>
               </div>
-              <div class="hover-items">
-                  <h3>Block Ballet</h3>
-                  <p>An e-voting platform.</p>
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/e-vote/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                     
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">Block Ballet</h3>
+                  <p class="proj-desc">A secure e-voting platform focused on trustworthy, tamper-resistant vote handling and a clear voter experience.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer &amp; Tester</dd></div>
+                      <div><dt>Testing</dt><dd>Functional · Cross-browser</dd></div>
+                      <div><dt>Tools</dt><dd>Manual · Postman</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/e-vote/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--4.webp" alt="" width="1000" height="666" decoding="async" loading="lazy">
+          </article>
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="handrix">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--4.webp" alt="Handrix web-based game" width="1000" height="666" decoding="async" loading="lazy">
+                  <span class="proj-cat">Web Game</span>
               </div>
-              <div class="hover-items">
-                  <h3>Handrix</h3>
-                  <p>A web based game.</p>
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/Handrix/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">Handrix</h3>
+                  <p class="proj-desc">An interactive web-based game where responsiveness and smooth input handling matter as much as the rules.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer &amp; Tester</dd></div>
+                      <div><dt>Testing</dt><dd>Functional · Exploratory</dd></div>
+                      <div><dt>Tools</dt><dd>Manual · Cross-browser</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/Handrix/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--6.webp" alt="" width="640" height="640" decoding="async" loading="lazy">
+          </article>
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="fit-track">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--6.webp" alt="Fit-Track gym management system" width="640" height="640" decoding="async" loading="lazy">
+                  <span class="proj-cat">Management System</span>
               </div>
-              <div class="hover-items">
-                  <h3>Fit-Track</h3>
-                  <p>Online gym management system.</p>
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/Fit-track/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                      
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">Fit-Track</h3>
+                  <p class="proj-desc">An online gym management system covering member records, plans and bookings &mdash; plenty of workflows to validate end to end.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer &amp; Tester</dd></div>
+                      <div><dt>Testing</dt><dd>Functional · Regression · UAT</dd></div>
+                      <div><dt>Tools</dt><dd>Jira · SQL</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/Fit-track/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--2.webp" alt="" width="1000" height="783" decoding="async" loading="lazy">
+          </article>
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="portfolio">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--2.webp" alt="Personal portfolio website" width="1000" height="783" decoding="async" loading="lazy">
+                  <span class="proj-cat">Website</span>
               </div>
-              <div class="hover-items">
-                  <h3>Portfolio</h3>
-                  
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/profile/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                      
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">Portfolio</h3>
+                  <p class="proj-desc">This portfolio itself &mdash; built with a close eye on responsiveness, accessibility and consistent behaviour across devices.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer &amp; Tester</dd></div>
+                      <div><dt>Testing</dt><dd>Responsive · Accessibility</dd></div>
+                      <div><dt>Tools</dt><dd>Cross-browser · Manual</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/profile/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--3.webp" alt="" width="630" height="416" decoding="async" loading="lazy">
+          </article>
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="house-price">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--3.webp" alt="House price prediction machine learning project" width="630" height="416" decoding="async" loading="lazy">
+                  <span class="proj-cat">Machine Learning</span>
               </div>
-              <div class="hover-items">
-                  <h3>House Price Prediction</h3>
-                  <p>House price estimates using machine learning.</p>
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/PRODIGY_ML_TASK01/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                      
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">House Price Prediction</h3>
+                  <p class="proj-desc">House price estimates using machine learning, with a focus on clean data and checking predictions stay sensible.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer</dd></div>
+                      <div><dt>Testing</dt><dd>Data validation</dd></div>
+                      <div><dt>Tools</dt><dd>Python</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/PRODIGY_ML_TASK01/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
-          <div class="portfolio-item" tabindex="0">
-              <div class="image">
-                  <img src="images/optimized/pic--5.webp" alt="" width="1000" height="660" decoding="async" loading="lazy">
+          </article>
+
+          <article class="proj-card" tabindex="0" role="button" aria-haspopup="dialog" data-key="svm">
+              <div class="proj-media">
+                  <img src="images/optimized/pic--5.webp" alt="SVM image classification for cats and dogs" width="1000" height="660" decoding="async" loading="lazy">
+                  <span class="proj-cat">Machine Learning</span>
               </div>
-              <div class="hover-items">
-                  <h3>SVM Image Classification for Cats and Dogs</h3>
-                  <div class="icons">
-                      <a href="https://github.com/eyesofnydh/PRODIGY_ML_TASK03/blob/main/README.md" class="project-link">View project <span aria-hidden="true">↗</span>
-                      </a>
-                  </div>
+              <div class="proj-body">
+                  <h3 class="proj-title">SVM Image Classification</h3>
+                  <p class="proj-desc">An SVM model that classifies images of cats and dogs, validated by checking accuracy against held-out samples.</p>
+                  <dl class="proj-meta">
+                      <div><dt>Role</dt><dd>Developer</dd></div>
+                      <div><dt>Testing</dt><dd>Model validation</dd></div>
+                      <div><dt>Tools</dt><dd>Python</dd></div>
+                  </dl>
+                  <a href="https://github.com/eyesofnydh/PRODIGY_ML_TASK03/blob/main/README.md" class="proj-link" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
               </div>
-          </div>
+          </article>
+
       </div>
       <p class="port-text">
         <span style="color:rgb(255, 255, 255)">For more projects, check out my <a href="https://github.com/eyesofnydh" target="_blank" rel="noopener noreferrer">GitHub</a> profile.</span>
@@ -547,109 +719,14 @@
 </section>
 
 
-<section class="game-section" tabindex="0">
-  <h2 class="game-heading">🐍 SNAKE GAME</h2>
-
-  <!-- Mobile Warning -->
-  <p class="game-help">Arrow keys or WASD on desktop. Use the direction buttons on touch screens.</p>
-
-  <!-- Game Container -->
-  <div class="game-container">
-    
-    <!-- Game Stats -->
-    <div class="game-stats">
-      <!-- Controls -->
-      <div class="game-controls">
-        <button type="button" id="sound-toggle" class="premium-btn" aria-pressed="false">Sound: on</button>
-        <label>
-          Difficulty:
-          <select id="difficulty">
-            <option value="150">Casual</option>
-            <option value="100">Moderate</option>
-            <option value="60">Intense</option>
-            <option value="40">Extreme</option>
-          </select>
-        </label>
-        <label>
-          Mode:
-          <select id="mode">
-            <option value="boxed">Walled</option>
-            <option value="boxless">Endless</option>
-          </select>
-        </label>
-        <button data-snake-start class="premium-btn">▶ START GAME</button>
-      </div>
-
-      <!-- Score Display -->
-      <div class="score-display">
-        <div class="score-item">
-          <div class="label">Score</div>
-          <div class="value" id="score">0</div>
-        </div>
-        <div class="score-item">
-          <div class="label">Best</div>
-          <div class="value" id="highScore">0</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Canvas Container -->
-    <div class="canvas-container">
-      <canvas id="gameCanvas" width="800" height="500" aria-label="Snake game board">Use the direction controls to play Snake.</canvas>
-      
-    </div>
-    <!-- Keep food feedback outside the board and reserve its space. -->
-    <div id="quoteDisplay" class="quote-display" role="status" aria-live="polite">
-      <div id="quoteText">Collect an orb. Keep the streak going.</div>
-    </div>
-
-    <div class="snake-touch-controls" aria-label="Snake controls">
-      <button type="button" data-direction="up" aria-label="Move up">↑</button>
-      <div><button type="button" data-direction="left" aria-label="Move left">←</button>
-      <button type="button" id="snake-pause" aria-label="Pause game" aria-pressed="false">Ⅱ</button>
-      <button type="button" data-direction="right" aria-label="Move right">→</button></div>
-      <button type="button" data-direction="down" aria-label="Move down">↓</button>
-    </div>
-    <!-- Game Over Message -->
-    <div id="gameOver" class="gameover-msg">
-      <p>💀 GAME TERMINATED!</p>
-      <p style="font-size: 16px; margin-top: 10px;">Your performance has been recorded.</p>
-      <button data-snake-start class="premium-btn">🔄 RESTART MISSION</button>
-    </div>
-
-    <!-- Game Paused Message -->
-    <div id="pauseOverlay" class="pause-overlay">
-      ⏸️ MISSION PAUSED
-      <br><small style="font-size: 16px; color: #888;">Press <span class="key-highlight">ESC</span> or the pause button to resume</small>
-    </div>
-
-    <!-- Instruction Popup -->
-    <div class="popup-wrapper" id="popupWrapper" style="display:none">
-      <div class="popup-overlay" data-snake-begin></div>
-      <div class="glass-popup" role="dialog" aria-label="Snake game instructions">
-        <h3>🎮 MISSION BRIEFING</h3>
-        <p>
-          Navigate using <span class="key-highlight">Arrow Keys</span> or <span class="key-highlight">WASD</span><br><br>
-          Press <span class="key-highlight">ESC</span> to Pause/Resume<br><br>
-          Collect energy orbs to grow stronger!
-        </p>
-        <button data-snake-begin class="premium-btn">🚀 BEGIN MISSION</button>
-      </div>
-    </div>
+<!-- Arcade break — Chrome Dino game (preserved component) -->
+<section class="arcade-intro" aria-label="Take a break">
+  <div class="arcade-intro-inner container">
+    <span class="arcade-badge"><i class="fas fa-gamepad"></i> Take a break</span>
+    <h2 class="arcade-title">Found a bug yet? <span>Jump over this one.</span></h2>
+    <p class="arcade-sub">Every tester deserves a quick round. Click the game, then hit <kbd>Space</kbd> or <kbd>↑</kbd> to jump.</p>
   </div>
-
-  <!-- Audio Elements -->
-  <audio id="eatSound" preload="auto">
-    <source src="sound/eat.wav" type="audio/wav">
-  </audio>
-  <audio id="gameOverSound" preload="auto">
-    <source src="sound/game-over.wav" type="audio/wav">
-  </audio>
 </section>
-
-
-
-<script defer src="js/snake-game.js"></script>
 
 <section id="myr-dino-game" style="width: 100%; max-width: 800px; margin: 0 auto; padding: 10px; font-family: 'Courier New', monospace; background: #000000;" tabindex="0">
     <div style="background: #1a1a1a; border: 2px solid #444; border-radius: 8px; overflow: hidden; position: relative;">
@@ -700,8 +777,9 @@
       <div class="left" data-aos="fade-down" data-aos-duration="1500">
         <h2>Get In Touch</h2>
         <p>
-          Hi, Have a great day :) I am here to help you. If you want to know something or you have any
-          suggestion then please mail me. Thank You.
+          Thanks for stopping by. Whether you have a role in mind, a question about my testing work,
+          or a collaboration idea, I'd be glad to hear from you. Feel free to reach out and I'll get
+          back to you as soon as I can.
         </p>
         <div>
           <span class="icon"><i class="fas fa-user"></i></span>
@@ -723,16 +801,15 @@
           <span class="icon"><i class="fas fa-envelope"></i></span>
           <span class="content">
             <h3>Email</h3>
-            <span>Manixnarayanan@gmail.com</span>
+            <a href="mailto:manibabu20000@outlook.com">manibabu20000@outlook.com</a>
+            <a href="mailto:Manixnarayanan@gmail.com">Manixnarayanan@gmail.com</a>
           </span>
         </div>
 
         <div class="icons1234">
-          <span><a href="https://www.github.com/eyesnydh" target="_blank" rel="noopener noreferrer" aria-label="github"><i class="fab fa-github"></i></a></span>
+          <span><a href="https://www.github.com/eyesofnydh" target="_blank" rel="noopener noreferrer" aria-label="github"><i class="fab fa-github"></i></a></span>
           <span><a href="https://www.linkedin.com/in/Mani-narayanan/" target="_blank" rel="noopener noreferrer" aria-label="linkedin"><i class="fab fa-linkedin"></i></a></span>
-          <!-- <span><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="facebook"><i class="fab fa-facebook"></i></a></span> -->
           <span><a href="https://www.instagram.com/nidh._i_/" target="_blank" rel="noopener noreferrer" aria-label="instagram"><i class="fab fa-instagram"></i></a></span>
-          <!-- <span><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="youtube"><i class="fab fa-youtube"></i></a></span> -->
         </div>
         
 
@@ -754,9 +831,65 @@
   </section>
   
   <footer>
-    
+
     <p>Created By <span>Mani</span> | &copy; 2025 All rights reserved</p>
   </footer>
+
+  <!-- Project case-study modal (populated by js/premium.js) -->
+  <div class="proj-modal" id="proj-modal" hidden>
+    <div class="proj-modal-overlay" data-proj-close></div>
+    <div class="proj-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+      <button type="button" class="proj-modal-close" data-proj-close aria-label="Close project details">&times;</button>
+      <div class="proj-modal-media">
+        <img id="proj-modal-img" src="images/optimized/pic--1.webp" alt="" width="1000" height="600" decoding="async">
+        <span class="proj-cat" id="proj-modal-cat"></span>
+      </div>
+      <div class="proj-modal-body">
+        <h3 class="proj-modal-title" id="proj-modal-title"></h3>
+        <p class="proj-modal-purpose" id="proj-modal-purpose"></p>
+        <div class="proj-modal-grid">
+          <section class="proj-modal-block">
+            <h4><i class="fas fa-user-check"></i> My role</h4>
+            <p id="proj-modal-role"></p>
+          </section>
+          <section class="proj-modal-block">
+            <h4><i class="fas fa-vial"></i> Testing I focused on</h4>
+            <ul class="proj-modal-chips" id="proj-modal-testing"></ul>
+          </section>
+          <section class="proj-modal-block">
+            <h4><i class="fas fa-flask"></i> Methodologies &amp; scenarios</h4>
+            <ul class="proj-modal-list" id="proj-modal-scenarios"></ul>
+          </section>
+          <section class="proj-modal-block">
+            <h4><i class="fas fa-toolbox"></i> Tools &amp; tech</h4>
+            <ul class="proj-modal-tools" id="proj-modal-tools"></ul>
+          </section>
+          <section class="proj-modal-block proj-modal-block--wide" id="proj-modal-challenges-block">
+            <h4><i class="fas fa-exclamation-triangle"></i> Challenges &amp; outcomes</h4>
+            <p id="proj-modal-challenges"></p>
+          </section>
+        </div>
+        <a class="proj-modal-link" id="proj-modal-repo" href="https://github.com/eyesofnydh" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Career milestone modal (populated by js/premium.js) -->
+  <div class="exp-modal" id="exp-modal" hidden>
+    <div class="exp-modal-overlay" data-exp-close></div>
+    <div class="exp-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
+      <button type="button" class="exp-modal-close" data-exp-close aria-label="Close experience details">&times;</button>
+      <div class="exp-modal-head">
+        <span class="exp-modal-logo" id="exp-modal-logo">EX</span>
+        <div class="exp-modal-headtext">
+          <h3 id="exp-modal-title">Company</h3>
+          <p class="exp-modal-sub" id="exp-modal-sub"></p>
+          <div class="exp-modal-meta" id="exp-modal-meta"></div>
+        </div>
+      </div>
+      <div class="exp-modal-body" id="exp-modal-body"></div>
+    </div>
+  </div>
 
 
   <!-- Scripts -->
@@ -770,11 +903,6 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.1/gsap.min.js"></script>
   <!-- Custom Script -->
   <script defer src="index.js"></script>
-  <!-- <script type="text/javascript" src="./asteroids.js"></script> -->
-
-
-
-
   <script defer src="js/interactions.js"></script>
   <script defer src="js/loader.js"></script>
 <script defer src="js/about-dialog.js"></script>
@@ -784,6 +912,7 @@
 <script defer src="js/icons.js"></script>
 <script defer src="js/social-icons.js"></script>
 <script defer src="js/project-filter.js"></script>
+<script defer src="js/premium.js"></script>
 
 
 
