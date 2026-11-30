@@ -29,7 +29,7 @@ const server = createServer(outputRoot, { guestbookDirectory: path.join(root, 't
     assert.equal(await page.evaluate(() => window.scrollY), 0, 'Page must not jump to a game after loading');
     for (const [width, height] of [[320, 667], [390, 844], [430, 932], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
-      const overflow = await page.evaluate(() => [...document.querySelectorAll('.container, .about123-card, .skill-card1234, .portfolio-item, .game-container, canvas, .guestbook-form')].filter(element => {
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('.container, .about123-card, .skill-card1234, .proj-card, .xp-card, canvas, .guestbook-form')].filter(element => {
         const rect = element.getBoundingClientRect();
         return rect.width > 0 && (rect.left < -1 || rect.right > innerWidth + 1);
       }).map(element => element.id || element.className));
@@ -49,23 +49,20 @@ const server = createServer(outputRoot, { guestbookDirectory: path.join(root, 't
       } finally { await context.close(); }
     });
     assert.deepEqual(decodedSounds, [true, true], 'Original game sounds must decode');
-    await page.locator('#sound-toggle').click();
-    assert.equal(await page.evaluate(() => [...document.querySelectorAll('audio')].every(audio => audio.muted)), true);
-    await page.locator('#sound-toggle').click();
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    assert.equal(await page.locator('.loading-section').isVisible(), false);
+    assert.equal(await page.locator('.qa-loader').isVisible(), false);
     assert.deepEqual(await page.evaluate(() => {
       const ids = [...document.querySelectorAll('[id]')].map(element => element.id);
       return ids.filter((id, i) => ids.indexOf(id) !== i);
     }), []);
     await page.setViewportSize({ width: 390, height: 844 });
-    const projectLayout = await page.locator('.portfolio-item').evaluateAll(cards => cards.every(card => {
+    const projectLayout = await page.locator('.proj-card').evaluateAll(cards => cards.every(card => {
       const image = card.querySelector('img').getBoundingClientRect();
-      const details = card.querySelector('.hover-items').getBoundingClientRect();
+      const details = card.querySelector('.proj-body').getBoundingClientRect();
       return details.top >= image.bottom - 1;
     }));
     assert.equal(projectLayout, true, 'Mobile project details must sit below images');
-    await page.locator('.portfolios').screenshot({ path: path.join(root, 'test-results', 'projects-mobile.png') });
+    await page.locator('.proj-grid').screenshot({ path: path.join(root, 'test-results', 'projects-mobile.png') });
     await page.locator('.hamburger').click();
     await page.waitForTimeout(350);
     await page.screenshot({ path: path.join(root, 'test-results', 'menu-mobile.png') });
@@ -101,31 +98,24 @@ const server = createServer(outputRoot, { guestbookDirectory: path.join(root, 't
     assert.equal(await page.locator('#message-text').inputValue(), 'Keep my draft on failure');
     await page.unroute('**/api/guestbook', rejectPost);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.locator('[data-snake-start]').first().click();
-    await page.locator('button[data-snake-begin]').click();
-    assert.equal(await page.locator('#gameCanvas').getAttribute('width'), '800');
-    await page.locator('.game-section').press('Escape');
-    assert.equal(await page.locator('#pauseOverlay').isVisible(), true);
-    await page.evaluate(() => {
-      document.getElementById('quoteText').textContent = 'Food collected! The game stays fully visible.';
-      document.getElementById('quoteDisplay').classList.add('show');
-    });
-    const clearBoard = await page.evaluate(() => {
-      const board = document.getElementById('gameCanvas').getBoundingClientRect();
-      const quote = document.getElementById('quoteDisplay').getBoundingClientRect();
-      return quote.top >= board.bottom;
-    });
-    assert.ok(clearBoard, 'Food feedback overlaps the board');
-    await page.locator('.game-section').screenshot({ path: path.join(root, 'test-results', 'snake-desktop.png') });
+    // Chrome Dino game — preserved component. Confirm it is present and sized.
+    assert.equal(await page.locator('#myrGameCanvas').getAttribute('width'), '800');
+    await page.locator('#myr-dino-game').screenshot({ path: path.join(root, 'test-results', 'dino-desktop.png') });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('.game-section').screenshot({ path: path.join(root, 'test-results', 'snake-mobile.png') });
-    await page.locator('.game-section').press('Escape');
-    assert.equal(await page.locator('#pauseOverlay').isVisible(), false);
-    await page.locator('#snake-pause').click();
-    assert.equal(await page.locator('#pauseOverlay').isVisible(), true);
+    await page.locator('#myr-dino-game').screenshot({ path: path.join(root, 'test-results', 'dino-mobile.png') });
     assert.equal(await page.locator('.contact input[name="name"]').count(), 1);
+    // Testing-expertise orbital: Performance is the active/centre specialisation by default.
+    assert.equal(await page.locator('#xp-detail-performance').isVisible(), true);
+    assert.ok(await page.locator('.xp-node[data-key="performance"].is-center').count() === 1, 'Performance node starts centred');
+    // Opening and closing a project case-study modal.
+    await page.locator('.proj-card[data-key="fit-track"]').click();
+    assert.equal(await page.locator('#proj-modal').isVisible(), true);
+    assert.equal(await page.locator('#proj-modal-title').textContent(), 'Fit-Track');
+    await page.locator('.proj-modal-close').click();
+    await page.waitForTimeout(450);
+    assert.equal(await page.locator('#proj-modal').isVisible(), false);
     assert.deepEqual(errors, []);
-    console.log('Passed: nine device sizes, no automatic scrolling, mobile navigation, shared guestbook across two visitors, owner-only deletion, clear Snake feedback, game controls, and CDN fallback.');
+    console.log('Passed: nine device sizes, no automatic scrolling, mobile navigation, shared guestbook across two visitors, owner-only deletion, Dino game preserved, expertise carousel, and CDN fallback.');
     if (process.env.CHECK_ONLINE === '1') {
       const online = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       const onlineErrors = [];

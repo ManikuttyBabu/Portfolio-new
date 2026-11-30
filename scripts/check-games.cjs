@@ -48,21 +48,6 @@ function environment() {
 function run(file, env) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), env.context, { filename: file });
 }
-const snake = environment();
-run('js/snake-game.js', snake);
-assert.equal(snake.focusCount(), 0, 'Snake must not take focus on load');
-assert.equal(snake.timers.size, 0, 'Snake must not run on load');
-snake.start.emit('click'); snake.begin.emit('click');
-assert.equal(snake.timers.size, 1, 'Starting creates one game loop');
-snake.start.emit('click'); snake.begin.emit('click');
-assert.equal(snake.timers.size, 1, 'Restart must replace the game loop');
-snake.get('snake-pause').emit('click');
-assert.equal(snake.timers.size, 0, 'Pause stops the timer');
-assert.equal(snake.get('pauseOverlay').style.display, 'block');
-snake.get('snake-pause').emit('click');
-assert.equal(snake.timers.size, 1, 'Resume starts one timer');
-snake.document.hidden = true; snake.document.emit('visibilitychange');
-assert.equal(snake.timers.size, 0, 'Background tab pauses the game');
 const dino = environment();
 run('js/dino-game.js', dino);
 assert.equal(dino.focusCount(), 0, 'Dinosaur must not take focus on load');
@@ -74,4 +59,4 @@ assert.equal(dino.frames.size, 1, 'Repeated start does not duplicate the loop');
 let prevented = false;
 dino.get('myr-dino-game').emit('keydown', { code: 'Tab', preventDefault() { prevented = true; } });
 assert.equal(prevented, false, 'Dinosaur does not trap keyboard navigation');
-console.log('PASS: no automatic game focus, no autoplay, single game loops, pause/resume, background pause, blocked storage, and Tab navigation.');
+console.log('PASS: Dino game — no automatic focus, no autoplay, single animation loop, and Tab navigation preserved.');
