@@ -40,10 +40,18 @@
 
     button.disabled = true;
     button.classList.add('is-sending');
-    button.textContent = 'Sending…';
+    button.innerHTML = '<span class="form-spinner" aria-hidden="true"></span>Sending…';
     show('pending', '');
 
-    fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+    // FormSubmit can take a few seconds: keep the visitor informed while it works
+    var slow = [
+      setTimeout(function () { show('pending', 'Still sending, almost there…'); }, 2000),
+      setTimeout(function () { show('pending', 'Taking a little longer than usual. Please keep this page open…'); }, 7000)
+    ];
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var giveUp = ctrl && setTimeout(function () { ctrl.abort(); }, 25000);
+
+    fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, body: j }; }); })
       .then(function (r) {
         var success = r.ok && String(r.body.success) !== 'false';
@@ -55,6 +63,8 @@
         show('error', 'Sorry, the message could not be sent. Please email me directly at manibabu20000@outlook.com.');
       })
       .then(function () {
+        slow.forEach(clearTimeout);
+        clearTimeout(giveUp);
         button.disabled = false;
         button.classList.remove('is-sending');
         button.textContent = label;
