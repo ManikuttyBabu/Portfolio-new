@@ -1,0 +1,33 @@
+/* Final polish pass: small, targeted refinements across sections. Loaded last. */
+
+/* Hero: toolkit chips sit on one row, LinkedIn joins the row (no orphan icons) */
+.chara .iconsss { display: none !important; }
+.chara .hero-kit { align-items: center; }
+.chara .hero-kit-label { width: 100%; }
+.chara .hero-kit-list { gap: .6rem; }
+.chara .hero-kit-list li { padding: .7rem 1rem; font-size: 1.25rem; }
+.chara .hero-kit-social { display: inline-grid !important; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  color: var(--pro-text); background: var(--pro-surface); border: 1px solid var(--pro-line); font-size: 1.4rem; }
+.chara .hero-kit-social:hover { color: var(--pro-accent); border-color: rgba(75, 59, 176, .35); }
+.chara .hero-kit-list li { white-space: nowrap; }
+.chara .hero-kit-list { flex-wrap: wrap; display: contents; }
+.chara .hero-kit { gap: .6rem; }
+.chara .hero-kit-label { margin-bottom: .6rem; }
+@media (min-width: 901px) and (max-width: 1200px) { .chara .hero-kit-list { flex-wrap: wrap; } }
+
+/* Contact: the stray LinkedIn icon duplicates the LinkedIn link in the availability card */
+.contact .icons1234 { display: none !important; }
+
+/* Expertise: hint clears the dashed orbit ring */
+.xp-orbital-hint { margin-top: 4rem !important; font-size: 1.3rem; color: var(--pro-subtle) !important; }
+.xp-orbital-hint i { color: var(--pro-accent) !important; }
+
+/* Narrow phones: justified text opens large gaps without hyphenation, so align left there */
+@media (max-width: 600px) {
+  .chara .hero-intro, #skills .skills-right p { text-align: left !important; text-align-last: auto !important; }
+  .chara .hero-intro { text-align: center !important; }
+}
+
+/* Consistent section rhythm and a calmer footer */
+footer { padding: 3.2rem 2rem !important; font-size: 1.3rem; }
+footer span { font-weight: 600; }
