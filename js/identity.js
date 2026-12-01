@@ -159,18 +159,6 @@
     io.observe(grid);
   })();
 
-  /* 7 · Projects as products: build strip per card */
-  (function builds() {
-    [].forEach.call(document.querySelectorAll('.proj-card'), function (card, i) {
-      var body = card.querySelector('.proj-body');
-      if (!body || body.querySelector('.id-build')) return;
-      var strip = document.createElement('p');
-      strip.className = 'id-build';
-      strip.setAttribute('aria-hidden', 'true');
-      strip.innerHTML = '<span class="ok">checks passing</span><span>#' + String(i + 1).padStart(2, '0') + ' · ' + card.getAttribute('data-key') + '</span>';
-      body.insertBefore(strip, body.firstChild);
-    });
-  })();
 
   /* 9 · Magnetic buttons (pointer devices only) */
   (function magnetic() {

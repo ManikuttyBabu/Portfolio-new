@@ -155,16 +155,6 @@
   font: 600 1.2rem var(--id-mono); color: rgba(201,179,255,.55);
 }
 
-/* ---------- Projects: product build strip ---------- */
-.id-build {
-  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
-  margin: 0 0 1.2rem; font: 600 1.1rem var(--id-mono); letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(201,179,255,.7);
-}
-.id-build .ok { color: var(--id-pass); }
-.id-build .ok::before { content: '●'; margin-right: .4rem; animation: id-blink 2.4s infinite; }
-@keyframes id-blink { 50% { opacity: .3; } }
-
 /* ---------- Career: version tags on milestones ---------- */
 .ms-card { position: relative; }
 .ms-card[data-ver]::after {
