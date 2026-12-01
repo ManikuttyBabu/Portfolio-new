@@ -367,26 +367,26 @@
         logo: 'ST', title: 'Stackatronix Technologies',
         sub: STACKATRONIX_ROLE,
         meta: [STACKATRONIX_DURATION, 'Remote', 'Restaurant Management / POS'],
-        overview: 'Stackatronix builds a restaurant management and POS product. As QA Lead, I led testing of the core restaurant workflows — from placing an order through to billing and payment — mentored junior testers, and also covered performance testing and testing of AI chatbot features.',
+        overview: 'Stackatronix builds a restaurant management and POS product. As QA Lead, I led testing of the core restaurant workflows, from placing an order through to billing and payment, mentored junior testers, and also covered performance testing and testing of AI chatbot features.',
         responsibilities: [
-          'Performed functional testing of restaurant management workflows — order creation, modifications, billing, payment processing and order status updates.',
+          'Performed functional testing of restaurant management workflows: order creation, modifications, billing, payment processing and order status updates.',
           'Validated menu configurations, item availability, pricing, discounts, tax calculations and inventory workflows for data accuracy and consistency.',
           'Led the QA effort for the product and mentored junior testers.',
           'Performed performance testing of the application.',
-          'Tested AI chatbot features — validating conversation flows and the responses the chatbot returns.'
+          'Tested AI chatbot features, validating conversation flows and the responses the chatbot returns.'
         ],
         methodologies: ['Functional', 'Workflow validation', 'Regression', 'Exploratory', 'Performance', 'AI / Chatbot testing'],
         tools: ['Manual Testing', 'POS workflows', 'AI Testing'],
         skills: ['QA leadership', 'Mentoring junior testers', 'Restaurant / POS domain testing', 'Billing & tax validation', 'Inventory workflow testing', 'AI chatbot testing']
       },
       webandcrafts: {
-        logo: 'WC', title: 'Webandcrafts', sub: 'Test Engineer — Current',
+        logo: 'WC', title: 'Webandcrafts', sub: 'Test Engineer · Current',
         meta: ['Sep 2026 – Present', 'Infopark, Kochi', 'On-site'],
         overview: 'Webandcrafts is my current role. I work on accessibility and functional testing for client websites, including accessibility evaluation of the RBI website and functional testing of Shopify-based sites.',
         responsibilities: [
-          'Performed accessibility testing of the RBI website using the JAWS screen reader — evaluating keyboard navigation, screen-reader interactions and accessibility-related issues.',
-          'Conducted load testing of the RBI website using JMeter — running 50, 100, 200 and 500 concurrent-user scenarios and analysing response times.',
-          'Conducted functional testing of Shopify-based websites — validating application functionality, user workflows and interface behaviour.',
+          'Performed accessibility testing of the RBI website using the JAWS screen reader, evaluating keyboard navigation, screen-reader interactions and accessibility-related issues.',
+          'Conducted load testing of the RBI website using JMeter, running 50, 100, 200 and 500 concurrent-user scenarios and analysing response times.',
+          'Conducted functional testing of Shopify-based websites, validating application functionality, user workflows and interface behaviour.',
           'Executed test scenarios, documented test results, reported defects and supported retesting and verification of fixes.'
         ],
         methodologies: ['Accessibility', 'Load / Performance', 'Functional', 'Workflow validation', 'Retesting & verification'],

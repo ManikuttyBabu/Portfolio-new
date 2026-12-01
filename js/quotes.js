@@ -5,7 +5,7 @@ const funnyThoughts = [
       "Photography tip: If you can’t make it good, make it blurry and call it ‘artsy.’",
       "If debugging is the process of removing bugs, then programming must be the process of putting them in.",
       "QA doesn’t break things. They just *expose* how broken it already was.",
-      "Design feedback: 'Can you make it pop?' – The horror continues.",
+      "Design feedback: 'Can you make it pop?' The horror continues.",
       "My code never has bugs. It just develops random unexpected features.",
       "Photography: Because buying expensive gear is cheaper than therapy.",
       "I’m on a coffee-based salary.","Ctrl + Z is my coding superpower.",
