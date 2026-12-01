@@ -1,0 +1,112 @@
+/* Hero (banner) refinement: fills the empty middle, aligns the text with the page grid,
+   gives the avatar a clean backdrop. Scoped to .chara only. */
+
+/* Justified intro */
+.chara .hero-intro { text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
+
+/* Soft backdrop behind the avatar: a crisp violet disc + hairline ring instead of the faded glow */
+.chara .avatar-glow {
+  opacity: 1 !important; filter: none !important; animation: none !important;
+  bottom: 4%; width: min(70svh, 52vw); height: min(70svh, 52vw); border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .7), transparent 45%),
+    linear-gradient(160deg, #ece7fb 0%, #ddd5f7 55%, #cfc4f2 100%) !important;
+  box-shadow: 0 0 0 1.6rem rgba(75, 59, 176, .04), 0 0 0 3.2rem rgba(75, 59, 176, .025);
+}
+.chara::before {                       /* fine dot grid in the middle band: texture, not clutter */
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(75, 59, 176, .14) 1px, transparent 1.2px);
+  background-size: 2.4rem 2.4rem;
+  -webkit-mask-image: radial-gradient(60rem 40rem at 50% 50%, #000, transparent 75%);
+          mask-image: radial-gradient(60rem 40rem at 50% 50%, #000, transparent 75%);
+}
+.character1 { filter: drop-shadow(0 24px 40px rgba(28, 26, 40, .18)) !important; }
+
+/* Desktop: wider, page-aligned text column so the left half feels full */
+@media (min-width: 901px) {
+  .chara .hero-content {
+    left: max(2.4rem, calc((100vw - 114rem) / 2)) !important;
+    width: min(60rem, 46vw); max-width: none;
+  }
+  .chara .hero-headline-lead { font-size: clamp(4.4rem, 5.4vw, 7.2rem) !important; line-height: 1.02; }
+  .chara .hero-headline-sub { font-size: clamp(2.4rem, 2.4vw, 3.2rem) !important; margin-top: .6rem; display: block; }
+  .chara .hero-intro { max-width: 56rem; font-size: 1.7rem; line-height: 1.75; }
+  .chara .hero-actions, .chara .hero-btns { flex-wrap: wrap; }
+}
+/* Mid desktop: the avatar sits closer, keep text readable */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .chara .hero-content { width: min(52rem, 50vw); }
+}
+/* Mobile: justify reads poorly in a narrow centred column, so keep it but avoid rivers */
+@media (max-width: 900px) {
+  .chara .hero-intro { text-align-last: center; }
+  .chara::before { display: none; }
+  .chara .avatar-glow { display: none; }
+}
+/* Social icon row lines up with the text column */
+@media (min-width: 901px) {
+  .chara .iconsss { left: max(2.4rem, calc((100vw - 114rem) / 2)) !important; right: auto !important; }
+  .chara .iconsss span:first-child, .chara .iconsss a { margin-left: 0 !important; padding-left: 0 !important; }
+}
+
+/* Toolkit strip under the buttons: fills the lower-left space with real tools */
+.chara .hero-kit {
+  display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap;
+  margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--pro-line);
+  max-width: 60rem;
+}
+.chara .hero-kit-label {
+  font: 600 1.1rem/1 var(--pro-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--pro-subtle);
+}
+.chara .hero-kit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.chara .hero-kit-list li {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font: 500 1.3rem/1 var(--pro-sans); color: var(--pro-text);
+  padding: .8rem 1.2rem; border-radius: 999px;
+  background: var(--pro-surface); border: 1px solid var(--pro-line);
+  box-shadow: 0 1px 2px rgba(28, 26, 40, .04);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.chara .hero-kit-list li i { color: var(--pro-accent); font-size: 1.2rem; }
+.chara .hero-kit-list li:hover { border-color: rgba(75, 59, 176, .35); transform: translateY(-1px); }
+.hero-in .chara .hero-kit { animation: hero-up 600ms ease both 900ms; }
+@media (max-width: 900px) {
+  .chara .hero-kit { justify-content: center; margin-inline: auto; margin-top: 2.4rem; }
+  .chara .hero-kit-label { width: 100%; text-align: center; }
+  .chara .hero-kit-list { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-in .chara .hero-kit { animation: none; } }
+
+/* Desktop: the LinkedIn icon joins the toolkit row instead of floating over it */
+.chara .hero-kit-social { display: none; }
+@media (min-width: 901px) {
+  .chara .iconsss { display: none !important; }
+  .chara .hero-kit-social {
+    display: inline-grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+    color: var(--pro-text); background: var(--pro-surface); border: 1px solid var(--pro-line);
+    font-size: 1.5rem; transition: color .2s ease, border-color .2s ease;
+  }
+  .chara .hero-kit-social:hover { color: var(--pro-accent); border-color: rgba(75, 59, 176, .35); }
+  .chara .hero-kit { margin-top: 2.6rem; padding-top: 2rem; }
+}
+/* Mid desktop / short screens: tighten so nothing slides under the menu bar */
+@media (min-width: 901px) and (max-width: 1200px), (min-width: 901px) and (max-height: 860px) {
+  .chara .hero-content { top: calc(50% + 3.6rem) !important; }
+  .chara .hero-headline-lead { font-size: clamp(3.8rem, 4.4vw, 5.4rem) !important; }
+  .chara .hero-headline-sub { font-size: 2.2rem !important; }
+  .chara .hero-intro { font-size: 1.55rem; line-height: 1.65; margin-bottom: 1.4rem; }
+  .chara .hero-tags { margin-bottom: 1.6rem; }
+  .chara .hero-kit { margin-top: 1.8rem; padding-top: 1.4rem; }
+  .chara .hero-kit-list li { padding: .6rem 1rem; font-size: 1.2rem; }
+}
+
+/* Centre the text block in the space below the menu bar */
+@media (min-width: 901px) { .chara .hero-content { top: calc(50% + 3.6rem) !important; } }
+
+/* Brighter avatar backdrop circle */
+.chara .avatar-glow {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55), transparent 42%),
+    linear-gradient(160deg, #e3dafd 0%, #c9b8fb 50%, #ab95f3 100%) !important;
+  box-shadow: 0 0 0 1.6rem rgba(75, 59, 176, .07), 0 0 0 3.2rem rgba(75, 59, 176, .04) !important;
+}

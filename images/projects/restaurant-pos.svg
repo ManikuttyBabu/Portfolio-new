@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration: restaurant billing and POS software with an order screen and printed bill">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f0fc"/><stop offset="1" stop-color="#e4def8"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7ee6"/><stop offset="1" stop-color="#4b3bb0"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="90" cy="80" r="70" fill="#fff" opacity=".45"/>
+  <circle cx="560" cy="330" r="80" fill="#fff" opacity=".4"/>
+  <!-- POS terminal -->
+  <g transform="translate(70 60)">
+    <rect width="330" height="220" rx="16" fill="#2a2d36"/>
+    <rect x="12" y="12" width="306" height="196" rx="8" fill="#fff"/>
+    <rect x="24" y="24" width="190" height="20" rx="6" fill="#efecfa"/>
+    <g>
+      <rect x="24" y="54" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/><rect x="90" y="54" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/><rect x="156" y="54" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/>
+      <rect x="24" y="112" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/><rect x="90" y="112" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/><rect x="156" y="112" width="58" height="50" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/>
+      <circle cx="53" cy="74" r="11" fill="#f5c27a"/><circle cx="119" cy="74" r="11" fill="#e98fa5"/><circle cx="185" cy="74" r="11" fill="#8fd9c4"/>
+      <circle cx="53" cy="132" r="11" fill="#a994f5"/><circle cx="119" cy="132" r="11" fill="#f5c27a"/><circle cx="185" cy="132" r="11" fill="#8fd9c4"/>
+      <g fill="#2a2d36"><rect x="36" y="91" width="34" height="5" rx="2.5"/><rect x="102" y="91" width="34" height="5" rx="2.5"/><rect x="168" y="91" width="34" height="5" rx="2.5"/><rect x="36" y="149" width="34" height="5" rx="2.5"/><rect x="102" y="149" width="34" height="5" rx="2.5"/><rect x="168" y="149" width="34" height="5" rx="2.5"/></g>
+    </g>
+    <!-- order panel -->
+    <rect x="224" y="24" width="82" height="172" rx="8" fill="#f7f5fd" stroke="#e2dcf6"/>
+    <g fill="#2a2d36"><rect x="234" y="36" width="50" height="6" rx="3"/></g>
+    <g fill="#cfc8ec"><rect x="234" y="54" width="62" height="5" rx="2.5"/><rect x="234" y="68" width="62" height="5" rx="2.5"/><rect x="234" y="82" width="62" height="5" rx="2.5"/><rect x="234" y="96" width="40" height="5" rx="2.5"/></g>
+    <path d="M234 116 H296" stroke="#cfc8ec" stroke-width="2" stroke-dasharray="3 4"/>
+    <rect x="234" y="126" width="62" height="8" rx="4" fill="#2a2d36"/>
+    <rect x="234" y="166" width="62" height="20" rx="6" fill="url(#acc)"/>
+    <rect x="130" y="220" width="70" height="30" fill="#3b3f4c"/>
+    <rect x="90" y="248" width="150" height="14" rx="7" fill="#2a2d36"/>
+  </g>
+  <!-- printed bill -->
+  <g transform="translate(430 70)">
+    <path d="M0 0 H130 V230 L117 220 L104 230 L91 220 L78 230 L65 220 L52 230 L39 220 L26 230 L13 220 L0 230Z" fill="#fff" stroke="#d6d0ef" stroke-width="2"/>
+    <rect x="40" y="18" width="50" height="10" rx="5" fill="#4b3bb0"/>
+    <g fill="#cfc8ec"><rect x="16" y="46" width="70" height="6" rx="3"/><rect x="16" y="62" width="60" height="6" rx="3"/><rect x="16" y="78" width="74" height="6" rx="3"/><rect x="16" y="94" width="54" height="6" rx="3"/></g>
+    <g fill="#2a2d36"><rect x="96" y="46" width="18" height="6" rx="3"/><rect x="96" y="62" width="18" height="6" rx="3"/><rect x="96" y="78" width="18" height="6" rx="3"/><rect x="96" y="94" width="18" height="6" rx="3"/></g>
+    <path d="M16 116 H114" stroke="#cfc8ec" stroke-width="2" stroke-dasharray="3 4"/>
+    <text x="16" y="138" font-family="Arial, sans-serif" font-size="11" fill="#565466">Tax</text><rect x="96" y="130" width="18" height="6" rx="3" fill="#2a2d36"/>
+    <text x="16" y="156" font-family="Arial, sans-serif" font-size="11" fill="#565466">Discount</text><rect x="96" y="148" width="18" height="6" rx="3" fill="#1f7a63"/>
+    <rect x="16" y="170" width="98" height="24" rx="6" fill="#efecfa"/>
+    <text x="24" y="186" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#4b3bb0">TOTAL</text>
+    <rect x="80" y="178" width="28" height="8" rx="4" fill="#4b3bb0"/>
+  </g>
+  <!-- paid check -->
+  <g transform="translate(560 60)"><circle r="24" fill="#1f7a63"/><path d="M-10 0 L-3 7 L11 -7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- chef hat -->
+  <g transform="translate(80 330)">
+    <path d="M0 0 C-14 0 -18 -22 -2 -24 C0 -38 26 -40 30 -26 C46 -30 52 -6 38 0Z" fill="#fff" stroke="#d6d0ef" stroke-width="2"/>
+    <rect x="2" y="0" width="34" height="14" rx="3" fill="#fff" stroke="#d6d0ef" stroke-width="2"/>
+  </g>
+</svg>

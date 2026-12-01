@@ -131,3 +131,12 @@
 
 /* Fix: on mobile the reveal transform outranked `.ms-in`, leaving cards shifted 2rem right (overflowing the viewport). */
 .roadmap .milestone.ms-hidden.ms-in { transform: none; }
+
+/* MacBook at Webandcrafts: carried closed while walking, opened when he stops at the current position */
+.jw-mac-open { visibility: hidden; }
+.jw-mac-lid { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .55s cubic-bezier(.2, .8, .2, 1) .15s; }
+.jw.is-current:not(.is-walking) .jw-mac-open { visibility: visible; }
+.jw.is-current:not(.is-walking) .jw-mac-lid { transform: scaleY(1); }
+.jw.is-current:not(.is-walking) .jw-mac { opacity: 0 !important; }   /* closed laptop hides while the open one shows */
+.jw.is-current:not(.is-walking) .jw-arm--l, .jw.is-current:not(.is-walking) .jw-arm--r { animation: none; }
+@media (prefers-reduced-motion: reduce) { .jw-mac-lid { transition: none; } }

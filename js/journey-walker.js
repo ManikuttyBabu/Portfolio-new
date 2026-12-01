@@ -31,6 +31,13 @@
       (side === 'l' ? '<rect x="' + x + '" y="34.6" width="5.2" height="1.4" fill="#c9b3ff" style="opacity:var(--o2)"/>' : '') +
       '<rect x="' + x + '" y="22.5" width="5.2" height="14.5" rx="2.6" fill="#3e4a6e" style="opacity:var(--o3)"/>' +
       '<rect x="' + x + '" y="22.5" width="5.2" height="14.5" rx="2.6" fill="#22263b" style="opacity:var(--o4)"/>' +
+      /* Silver MacBook held in the right hand: appears on arrival at Webandcrafts (--mac) */
+      (side === 'r' ? '<g class="jw-mac" style="opacity:var(--mac,0)">' +
+        '<rect x="' + (x - 1.4) + '" y="30.6" width="10.4" height="13.6" rx="1.1" fill="#c7cbd3" stroke="#8e94a1" stroke-width=".5"/>' +
+        '<rect x="' + (x - 1.4) + '" y="30.6" width="10.4" height="1.4" rx=".7" fill="#e6e8ed"/>' +
+        '<circle cx="' + (x + 3.8) + '" cy="37.4" r="1.3" fill="#9aa0ab"/>' +
+        '<circle cx="' + (x + 4.6) + '" cy="35.9" r=".45" fill="#9aa0ab"/>' +
+      '</g>' : '') +
       '<circle cx="' + cx + '" cy="38" r="2.3" fill="' + SKIN + '"/></g>';
   }
   function leg(x, side) {
@@ -44,6 +51,7 @@
   }
   var SVG =
     '<svg class="jw-svg" viewBox="0 0 40 60" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="jw-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7ee6"/><stop offset="1" stop-color="#3b2d93"/></linearGradient></defs>' +
       leg(14.2, 'l') + leg(20.6, 'r') +
       '<g class="jw-body">' +
         arm(7, 'l') + arm(27.8, 'r') +
@@ -71,6 +79,20 @@
         /* Fresher's laptop bag (fades out after the trainee stage) */
         '<g style="opacity:var(--bag)"><path d="M27 22.5 L12.5 36" stroke="#5b4231" stroke-width="1.3"/>' +
           '<rect x="5.6" y="34" width="8" height="6.4" rx="1.4" fill="#7a5a40"/><rect x="5.6" y="35.6" width="8" height="1" fill="#5b4231"/></g>' +
+        /* Open MacBook held in front once he has arrived at Webandcrafts (CSS shows it when standing at the current stop) */
+        '<g class="jw-front jw-mac-open" style="opacity:var(--mac,0)">' +
+          '<g class="jw-mac-lid">' +
+            '<rect x="11.2" y="25.6" width="17.6" height="11.4" rx="1" fill="#2a2d36"/>' +
+            '<rect x="12.2" y="26.6" width="15.6" height="9.4" rx=".4" fill="#4b3bb0"/>' +
+            '<rect x="12.2" y="26.6" width="15.6" height="9.4" rx=".4" fill="url(#jw-scr)"/>' +
+            '<rect x="13.6" y="28.2" width="6" height=".9" rx=".45" fill="#fff" opacity=".85"/>' +
+            '<rect x="13.6" y="30" width="10" height=".7" rx=".35" fill="#fff" opacity=".5"/>' +
+            '<rect x="13.6" y="31.5" width="8" height=".7" rx=".35" fill="#fff" opacity=".5"/>' +
+            '<path d="M13.8 34.4 L16.4 33 L19 33.8 L22 32 L26 32.6" fill="none" stroke="#5de4c7" stroke-width=".7" stroke-linecap="round"/>' +
+          '</g>' +
+          '<path d="M10.2 37 H29.8 L28.6 39 H11.4Z" fill="#c7cbd3" stroke="#8e94a1" stroke-width=".4"/>' +
+          '<rect x="18" y="37" width="4" height=".6" rx=".3" fill="#9aa0ab"/>' +
+        '</g>' +
         /* Head: identical at every stage */
         '<rect x="18" y="18.5" width="4" height="4" fill="' + SKIN_D + '"/>' +
         '<circle cx="12.9" cy="13.6" r="1.6" fill="' + SKIN_D + '"/><circle cx="27.1" cy="13.6" r="1.6" fill="' + SKIN_D + '"/>' +
@@ -207,6 +229,7 @@
   function applyOutfit() {
     for (var k = 1; k <= 4; k++) walker.style.setProperty('--o' + k, Math.max(0, Math.min(1, s - (k - 1))).toFixed(3));
     walker.style.setProperty('--bag', Math.max(0, Math.min(1, 1 - s)).toFixed(3));
+    walker.style.setProperty('--mac', Math.max(0, Math.min(1, (s - 3.6) / 0.4)).toFixed(3));   // MacBook at Webandcrafts
     var role = s < 0.5 ? 0 : (s < 1.5 ? 1 : 2);
     if (role !== roleShown) {
       roleShown = role;

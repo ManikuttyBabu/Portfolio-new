@@ -116,95 +116,93 @@
     var grid = document.querySelector('.proj-grid');
     if (!modal || !grid) return;
 
-    var repoBase = 'https://github.com/eyesofnydh/';
     var data = {
-      'block-ballet': {
-        title: 'Block Ballet', category: 'Web Application', img: 'images/optimized/pic--1.webp',
-        purpose: 'Block Ballet is an e-voting platform built to make casting a vote simple while keeping every vote trustworthy and tamper-resistant.',
-        role: 'I worked across development and testing, focusing on validating the voting flow end to end and making sure the results people saw matched what they actually submitted.',
-        testing: ['Functional Testing', 'Regression Testing', 'API Testing', 'Cross-browser Testing'],
+      'rbi': {
+        title: 'RBI Website', category: 'Banking · Accessibility & Performance', img: 'images/projects/banking.svg',
+        purpose: 'Accessibility and performance testing of the RBI website: checking that it works with assistive technology and evaluating how it behaves under different concurrent-user loads.',
+        role: 'Test Engineer. I carried out the accessibility testing with the JAWS screen reader and ran performance and load tests with JMeter.',
+        testing: ['Accessibility Testing', 'Screen Reader Testing', 'Keyboard Navigation Testing', 'Performance Testing', 'Load Testing'],
         scenarios: [
-          'Verified a voter can cast exactly one valid vote and cannot submit duplicates',
-          'Checked authentication and session handling around the voting flow',
-          'Validated API responses for vote submission and tallying using Postman',
-          'Confirmed the interface behaves consistently across major browsers'
+          'Tested the website with the JAWS screen reader, validating screen-reader interactions',
+          'Validated keyboard navigation through the site',
+          'Identified and reported accessibility-related issues',
+          'Ran JMeter load tests at different concurrent-user levels and evaluated application behaviour'
         ],
-        tools: ['Manual Testing', 'Postman', 'Browser DevTools'],
-        challenges: 'The trickiest part was reasoning about edge cases around vote integrity — duplicate submissions, interrupted sessions and unexpected inputs — so that is where I spent most of my testing time.',
-        repo: repoBase + 'e-vote/blob/main/README.md'
+        tools: ['JAWS Screen Reader', 'JMeter'],
+        loads: ['50 concurrent users', '100 concurrent users', '200 concurrent users', '500 concurrent users']
       },
-      'handrix': {
-        title: 'Handrix', category: 'Web Game', img: 'images/optimized/pic--4.webp',
-        purpose: 'Handrix is an interactive, browser-based game where smooth input handling and responsiveness make or break the experience.',
-        role: 'I both built and tested it, concentrating on how it feels to play and whether the controls stay responsive across devices and screen sizes.',
-        testing: ['Functional Testing', 'Exploratory Testing', 'Cross-browser Testing', 'Mobile Application Testing'],
+      'shopify': {
+        title: 'Shopify & E-commerce', category: 'E-commerce Testing', img: 'images/projects/ecommerce.svg',
+        purpose: 'Functional testing of Shopify-based e-commerce websites.',
+        role: 'Test Engineer. I validated application functionality, user workflows and interface behaviour, documented defects and supported retesting and verification of fixes.',
+        testing: ['Functional Testing', 'UI Testing', 'Usability Testing', 'Regression Testing'],
         scenarios: [
-          'Explored game states and transitions to surface edge-case bugs',
-          'Checked input handling for both keyboard and touch',
-          'Validated layout and controls across different screen sizes',
-          'Confirmed consistent behaviour across Chrome, Firefox and Edge'
+          'Validated application functionality and user workflows',
+          'Checked interface behaviour',
+          'Documented defects',
+          'Supported retesting and verification of fixes'
         ],
-        tools: ['Manual Testing', 'Browser DevTools', 'Responsive testing'],
-        challenges: 'Games carry a lot of hidden states, so exploratory testing was key — I kept finding issues by trying unusual sequences rather than only the happy path.',
-        repo: repoBase + 'Handrix/blob/main/README.md'
+        tools: ['Jira']
       },
-      'fit-track': {
-        title: 'Fit-Track', category: 'Management System', img: 'images/optimized/pic--6.webp',
-        purpose: 'Fit-Track is an online gym management system that handles members, plans and bookings in one place.',
-        role: 'As the tester I mapped out the main workflows and worked through them end to end — from creating a member to managing their plan — to catch breaks before they reached users.',
-        testing: ['Functional Testing', 'Regression Testing', 'Integration Testing', 'UAT'],
+      'geteater': {
+        title: 'Get Eater', category: 'Restaurant Billing & POS', img: 'images/projects/restaurant-pos.svg',
+        purpose: 'Get Eater is a restaurant billing and POS software covering the full restaurant flow, from placing an order through to billing and payment, along with menu, pricing, tax and inventory management.',
+        role: 'QA Lead. I led the testing of the product and mentored junior testers, alongside hands-on functional, performance and AI chatbot testing.',
+        testing: ['Functional Testing', 'Workflow Validation', 'Regression Testing', 'Exploratory Testing', 'Performance Testing', 'AI / Chatbot Testing'],
         scenarios: [
-          'Validated create, read, update and delete flows for members, plans and bookings',
-          'Ran regression passes after changes to shared modules',
-          'Checked data consistency between related screens and the database',
-          'Walked through realistic end-user journeys for sign-off'
+          'Tested order creation, modifications, billing, payment processing and order status updates',
+          'Validated menu configuration, item availability and pricing',
+          'Verified discounts and tax calculations on bills',
+          'Validated inventory workflows for data accuracy and consistency',
+          'Performance testing of the application',
+          'Tested AI chatbot features: conversation flows and the responses returned',
+          'Led the QA effort and mentored junior testers'
         ],
-        tools: ['Jira', 'SQL', 'Manual Testing'],
-        challenges: 'With several connected modules, a change in one place could ripple into another, so I leaned on regression and integration checks to keep the whole system consistent.',
-        repo: repoBase + 'Fit-track/blob/main/README.md'
+        tools: ['Manual Testing', 'AI Testing']
       },
-      'portfolio': {
-        title: 'Portfolio', category: 'Website', img: 'images/optimized/pic--2.webp',
-        purpose: 'This portfolio is a personal site built to present my work clearly and perform well on any device.',
-        role: 'I designed, built and tested it myself, paying close attention to responsiveness, accessibility and consistent behaviour across browsers.',
-        testing: ['Responsive Testing', 'Accessibility Testing', 'Cross-browser Testing', 'Functional Testing'],
+      'salesboost': {
+        title: 'SalesBoost', category: 'EdTech · Web & Mobile', img: 'images/projects/edtech.svg',
+        purpose: 'An EdTech platform used by learners and instructors across web and mobile applications.',
+        role: 'Test Engineer. I performed end-to-end testing across web and mobile, maintained Katalon Studio automation scripts and carried out performance testing with JMeter and BlazeMeter.',
+        testing: ['Functional Testing', 'Regression Testing', 'Integration Testing', 'Exploratory Testing', 'Performance Testing', 'Automation Testing'],
         scenarios: [
-          'Checked layouts from large desktops down to small phones',
-          'Tested keyboard navigation and screen-reader friendliness',
-          'Verified links, buttons and the contact form behave as expected',
-          'Confirmed a consistent look and feel across browsers'
+          'End-to-end testing across web and mobile applications',
+          'Covered functional, regression and integration scenarios',
+          'Explored edge cases',
+          'Maintained Katalon Studio automation scripts',
+          'Performance testing with JMeter and BlazeMeter'
         ],
-        tools: ['Manual Testing', 'Browser DevTools', 'JAWS Screen Reader'],
-        challenges: 'Keeping a rich, animated layout accessible and smooth on low-powered phones took careful, repeated testing on different screen sizes.',
-        repo: repoBase + 'profile/blob/main/README.md'
+        tools: ['Jira', 'Xray', 'Confluence', 'Katalon Studio', 'JMeter', 'BlazeMeter']
       },
-      'house-price': {
-        title: 'House Price Prediction', category: 'Machine Learning', img: 'images/optimized/pic--3.webp',
-        purpose: 'A machine-learning project that estimates house prices from their features.',
-        role: 'My focus here was on the data and the sanity of the model’s output — making sure inputs were clean and predictions stayed reasonable.',
-        testing: ['Data Validation', 'Functional Testing'],
+      'wecare': {
+        title: 'WeCare', category: 'Healthcare · Mother & Child', img: 'images/projects/healthcare.svg',
+        purpose: 'A mother and child healthcare application on web and mobile platforms.',
+        role: 'Test Engineer. I performed manual testing across web and mobile, and compatibility and usability testing on Android and iOS devices.',
+        testing: ['Functional Testing', 'Regression Testing', 'Usability Testing', 'Mobile Compatibility Testing'],
         scenarios: [
-          'Checked the dataset for missing and out-of-range values',
-          'Validated that predictions stayed within a sensible range for given inputs',
-          'Compared outputs against held-out samples to spot obvious errors'
+          'Validated appointment booking',
+          'Validated health tracking',
+          'Validated push notifications',
+          'Validated digital report viewing',
+          'Compatibility and usability testing across Android and iOS devices'
         ],
-        tools: ['Python'],
-        challenges: 'The main challenge was trusting the results, so I focused on validating inputs and spot-checking predictions rather than assuming the model was right.',
-        repo: repoBase + 'PRODIGY_ML_TASK01/blob/main/README.md'
+        tools: ['Jira', 'Xray', 'Android Studio', 'BrowserStack']
       },
-      'svm': {
-        title: 'SVM Image Classification', category: 'Machine Learning', img: 'images/optimized/pic--5.webp',
-        purpose: 'An SVM model that classifies images as cats or dogs.',
-        role: 'I focused on validating the model’s behaviour — confirming it classified held-out images correctly and investigating the cases it got wrong.',
-        testing: ['Model Validation', 'Functional Testing'],
+      'mobile': {
+        title: 'Mobile Application Testing', category: 'Mobile · Android & iOS', img: 'images/projects/mobile.svg',
+        purpose: 'A summary of my experience testing mobile applications across Android and iOS platforms.',
+        role: 'Test Engineer across projects. This card summarises my mobile testing experience; it is not a separate client project.',
+        testing: ['Functional Testing', 'Regression Testing', 'Exploratory Testing', 'Cross-Device Compatibility Testing'],
         scenarios: [
-          'Evaluated predictions against a held-out set of labelled images',
-          'Reviewed misclassified samples to understand failure patterns',
-          'Checked the pipeline handled different image inputs without errors'
+          'Functional validation of mobile applications',
+          'Regression scenarios',
+          'Usability checks',
+          'Device compatibility across Android and iOS',
+          'Identifying platform-specific issues'
         ],
-        tools: ['Python'],
-        challenges: 'Image data is messy, so much of the work was understanding why certain images were misclassified rather than just reading an overall score.',
-        repo: repoBase + 'PRODIGY_ML_TASK03/blob/main/README.md'
+        tools: ['Android Studio', 'BrowserStack', 'Jira'],
+        notesTitle: 'About this card',
+        challenges: 'This is an experience summary drawn from my project work, not a single named client project.'
       }
     };
 
@@ -219,6 +217,9 @@
       tools: document.getElementById('proj-modal-tools'),
       challenges: document.getElementById('proj-modal-challenges'),
       challengesBlock: document.getElementById('proj-modal-challenges-block'),
+      challengesTitle: document.getElementById('proj-modal-challenges-title'),
+      loads: document.getElementById('proj-modal-loads'),
+      loadsBlock: document.getElementById('proj-modal-loads-block'),
       repo: document.getElementById('proj-modal-repo'),
       dialog: modal.querySelector('.proj-modal-dialog'),
       closeBtn: modal.querySelector('.proj-modal-close')
@@ -245,9 +246,11 @@
       fill(el.testing, d.testing);
       fill(el.scenarios, d.scenarios);
       fill(el.tools, d.tools);
+      if (el.loadsBlock) { if (d.loads) { fill(el.loads, d.loads); el.loadsBlock.hidden = false; } else { el.loadsBlock.hidden = true; } }
+      if (el.challengesTitle) el.challengesTitle.textContent = d.notesTitle || 'Notes';
       if (d.challenges) { el.challenges.textContent = d.challenges; el.challengesBlock.hidden = false; }
       else { el.challengesBlock.hidden = true; }
-      el.repo.href = d.repo;
+      if (el.repo && d.repo) el.repo.href = d.repo;
       modal.hidden = false;
       document.body.classList.add('dialog-open');
       requestAnimationFrame(function () {
@@ -324,9 +327,9 @@
       roadmap.classList.add('is-drawn');
     }
 
-    // --- Milestone data (from the CV; Stackatronix role/dates are placeholders) ---
-    var STACKATRONIX_ROLE = 'Software Test Engineer'; // TODO: confirm actual designation
-    var STACKATRONIX_DURATION = '';                    // TODO: add confirmed employment dates
+    // --- Milestone data (from the CV) ---
+    var STACKATRONIX_ROLE = 'QA Lead';
+    var STACKATRONIX_DURATION = 'Sep 2025 – Sep 2026';
 
     var data = {
       experion: {
@@ -363,16 +366,18 @@
       stackatronix: {
         logo: 'ST', title: 'Stackatronix Technologies',
         sub: STACKATRONIX_ROLE,
-        meta: ['Remote', 'Restaurant Management / POS'].concat(STACKATRONIX_DURATION ? [STACKATRONIX_DURATION] : []),
-        overview: 'Stackatronix builds a restaurant management and POS product. I focused on testing the core restaurant workflows — from placing an order through to billing and payment — making sure day-to-day restaurant operations stay accurate and run smoothly.',
+        meta: [STACKATRONIX_DURATION, 'Remote', 'Restaurant Management / POS'],
+        overview: 'Stackatronix builds a restaurant management and POS product. As QA Lead, I led testing of the core restaurant workflows — from placing an order through to billing and payment — mentored junior testers, and also covered performance testing and testing of AI chatbot features.',
         responsibilities: [
           'Performed functional testing of restaurant management workflows — order creation, modifications, billing, payment processing and order status updates.',
-          'Validated menu configurations, item availability, pricing, discounts, tax calculations and inventory workflows for data accuracy and consistency.'
+          'Validated menu configurations, item availability, pricing, discounts, tax calculations and inventory workflows for data accuracy and consistency.',
+          'Led the QA effort for the product and mentored junior testers.',
+          'Performed performance testing of the application.',
+          'Tested AI chatbot features — validating conversation flows and the responses the chatbot returns.'
         ],
-        methodologies: ['Functional', 'Workflow validation', 'Regression', 'Exploratory'],
-        tools: ['Manual Testing', 'POS workflows'],
-        skills: ['Restaurant / POS domain testing', 'Billing & tax validation', 'Inventory workflow testing'],
-        note: 'Designation and employment dates are placeholders — share your confirmed details and I’ll update them.'
+        methodologies: ['Functional', 'Workflow validation', 'Regression', 'Exploratory', 'Performance', 'AI / Chatbot testing'],
+        tools: ['Manual Testing', 'POS workflows', 'AI Testing'],
+        skills: ['QA leadership', 'Mentoring junior testers', 'Restaurant / POS domain testing', 'Billing & tax validation', 'Inventory workflow testing', 'AI chatbot testing']
       },
       webandcrafts: {
         logo: 'WC', title: 'Webandcrafts', sub: 'Test Engineer — Current',

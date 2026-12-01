@@ -243,3 +243,26 @@ kbd { background: var(--pro-surface) !important; color: var(--pro-text) !importa
   .menu .nav-link:hover { background: rgba(75, 59, 176, 0.08) !important; }
 }
 .menu .nav-indicator, .menu .nav-link.is-active::after { display: none !important; }
+
+/* Skills: bar lengths show relative emphasis (Performance Testing first), not measured proficiency */
+#skills .skills-box .html { width: 95%; }
+#skills .skills-box .css { width: 90%; }
+#skills .skills-box .javascript { width: 80%; }
+#skills .skills-box .nodejs { width: 78%; }
+#skills .skills-box .react { width: 65%; }
+#skills .skills-box .mongodb { width: 85%; }
+
+/* Expertise orbital: brighter rings, icons stay visible on hover, white content on the selected (violet) node */
+.xp-ring--outer { border: 2px dashed rgba(23, 22, 31, .7) !important; }
+.xp-ring--mid { border: 2px dotted rgba(23, 22, 31, .75) !important; }
+.xp-orbit-glow { opacity: .6 !important; }
+.xp-node .xp-node-icon { color: var(--pro-accent) !important; }
+.xp-node:hover .xp-node-icon { color: var(--pro-accent) !important; }
+.xp-node.is-center .xp-node-icon,
+.xp-node.is-center .xp-node-label,
+.xp-node.is-center:hover .xp-node-icon { color: #fff !important; }
+.xp-node.is-center .xp-node-rank { color: rgba(255, 255, 255, .8) !important; }
+
+/* How I Test coverage grid: no percentages, underline runs the full width of the text */
+.cov-cell::after { content: none !important; display: none !important; }
+.cov.is-in .cov-bar::after { transform: scaleX(1) !important; }

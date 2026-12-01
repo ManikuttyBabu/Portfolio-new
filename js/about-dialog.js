@@ -1,6 +1,7 @@
 (() => {
   const trigger = document.getElementById('box123-knowMoreBtn');
   const popup = document.getElementById('box123-popup');
+  if (!trigger || !popup) return;   // Know-more button removed from About
   const content = popup.querySelector('[role="dialog"]');
   const closeButton = popup.querySelector('.box123-close-btn');
   const close = () => {
