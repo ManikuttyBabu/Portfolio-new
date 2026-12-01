@@ -56,10 +56,6 @@ footer span { font-weight: 600; }
 }
 @media (max-width: 900px) { .chara .hero-kit-list, .chara .hero-cta { justify-content: center; } }
 
-/* About: title on one line, scaled to fit */
-#about .ab-heading { white-space: nowrap; font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
-#about .ab-heading .typeit { white-space: nowrap; }
-#about .left img { aspect-ratio: 1 / 1; object-fit: cover; background: #ece8fa; }
 
 /* Decorative markers and dashes removed */
 .id-index::before { content: none !important; }
@@ -105,3 +101,23 @@ footer span { font-weight: 600; }
 /* Toolkit: label above, chips in one line beside nothing else so it never runs into the avatar */
 .chara .hero-kit { flex-wrap: wrap; }
 .chara .hero-kit-label { width: 100%; }
+
+/* LinkedIn button joins the hero entrance sequence instead of showing first */
+.hero-in .hero-cta .hero-btn:nth-child(4) { animation: hero-up 520ms ease both 1540ms; }
+html:not(.hero-in) .hero-cta .hero-btn--icon { opacity: 0; }
+
+/* How I Test on tablet/phone: the console no longer floats over the stage text */
+@media (max-width: 900px) {
+  .tr-sticky { position: relative !important; top: auto !important; }
+}
+
+/* Project cards: refined "View case study" hover label */
+#services .proj-media::before {
+  content: 'View case study  \2192';
+  padding: 1rem 1.8rem; border-radius: 999px;
+  font: 600 1.3rem/1 var(--pro-sans); letter-spacing: .01em; color: #fff;
+  background: var(--pro-text); border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 14px 30px -12px rgba(23, 22, 31, .55);
+  transform: translate(-50%, calc(-50% + 8px));
+}
+#services .proj-card:hover .proj-media::before { transform: translate(-50%, -50%); background: var(--pro-accent); }
