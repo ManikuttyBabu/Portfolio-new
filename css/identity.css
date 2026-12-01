@@ -200,3 +200,9 @@
 /* Grid balance: lead spans 2 rows, so the last cell closes the grid as a full-width row */
 @media (min-width: 901px) { .cov-cell:last-child { grid-column: 1 / -1; } }
 .sig-prompt { margin-right: -.8rem; }
+
+/* Keep the test-run console pinned while the stages scroll: `overflow: hidden` on an
+   ancestor turns it into a scroll container and disables sticky; `clip` hides overflow without that. */
+body, .section.testrun { overflow-x: clip !important; overflow-y: visible !important; }
+html.qa-loading body { overflow: hidden !important; }
+body.dialog-open, body.show { overflow: hidden !important; }

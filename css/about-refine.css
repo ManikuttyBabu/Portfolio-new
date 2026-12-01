@@ -1,0 +1,87 @@
+/* About Me: refinement layer, scoped to #about only. Uses the light-theme tokens. */
+#about .about-center {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(4rem, 6vw, 8rem); align-items: center;
+}
+
+/* Avatar: white mat, hairline border, soft layered depth, offset backplate */
+#about .left { isolation: isolate; padding: 0 2.4rem 2.4rem 0; }
+#about .ab-photo {
+  max-width: 48rem; margin-inline: auto; padding: 1.2rem; border-radius: 2.4rem;
+  background: var(--pro-surface) !important; border: 1px solid var(--pro-line);
+  box-shadow: 0 1px 2px rgba(28, 26, 40, .05), 0 24px 48px -12px rgba(28, 26, 40, .16) !important;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+#about .ab-photo::before {           /* replaces the glow with a quiet offset plate */
+  content: ''; position: absolute; inset: 2.4rem -2.4rem -2.4rem 2.4rem; z-index: -1;
+  border-radius: 2.4rem; background: var(--pro-bg-2); border: 1px solid var(--pro-line);
+  filter: none; transform: none;
+}
+#about .ab-photo img { border-radius: 1.6rem; max-height: none !important; }
+#about .ab-photo:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(28, 26, 40, .05), 0 32px 60px -14px rgba(28, 26, 40, .2) !important; }
+#about .ab-photo-badge {
+  left: 2.6rem; bottom: 2.6rem; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em;
+  padding: .8rem 1.4rem; background: rgba(255, 255, 255, .94) !important; backdrop-filter: blur(6px);
+}
+
+/* Text column */
+#about .right { max-width: 60rem; }
+#about .ab-eyebrow {
+  font: 600 1.15rem/1 var(--pro-mono); letter-spacing: .22em; color: var(--pro-accent) !important; margin-bottom: 1.8rem;
+}
+#about .ab-eyebrow-dot { background: var(--pro-ok); animation: none; box-shadow: 0 0 0 4px rgba(31, 122, 99, .12); }
+#about .ab-heading {
+  font-family: var(--pro-serif) !important; font-weight: 500; letter-spacing: -.02em;
+  font-size: clamp(3rem, 3.6vw, 4.2rem); line-height: 1.12; margin: 0 0 2.4rem; min-height: 2.3em;
+}
+#about .ab-heading .typeit { font-style: italic; }
+#about .ab-lead {
+  font-size: 1.65rem; line-height: 1.75; max-width: 58ch; margin: 0 0 1.6rem;
+}
+#about .ab-lead + .ab-lead { margin-bottom: 3.2rem; }
+#about .ab-lead strong { color: var(--pro-accent) !important; -webkit-text-fill-color: currentColor; font-weight: 600; }
+
+/* Highlights: consistent cards with an icon tile */
+#about .ab-highlights {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 0 0 3.2rem;
+  padding-top: 3.2rem; border-top: 1px solid var(--pro-line);
+}
+#about .ab-highlights li {
+  gap: 1.2rem; padding: 1.2rem 1.4rem; border-radius: 1.2rem; font-size: 1.4rem; font-weight: 500; line-height: 1.35;
+  background: var(--pro-surface) !important; border: 1px solid var(--pro-line) !important;
+  box-shadow: 0 1px 2px rgba(28, 26, 40, .04);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#about .ab-highlights li i {
+  width: 3.4rem; height: 3.4rem; display: grid; place-items: center; flex: none;
+  border-radius: .9rem; font-size: 1.4rem; background: var(--pro-accent-soft); color: var(--pro-accent) !important;
+}
+#about .ab-highlights li:hover {
+  transform: translateY(-2px); border-color: rgba(75, 59, 176, .3) !important;
+  box-shadow: 0 10px 24px -10px rgba(28, 26, 40, .18);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  #about .about-center { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; }
+  #about .ab-photo::before { inset: 1.6rem -1.6rem -1.6rem 1.6rem; }
+}
+/* Stacked: tablet portrait and mobile */
+@media (max-width: 900px) {
+  #about .about-center { grid-template-columns: minmax(0, 1fr); gap: 5.6rem; }
+  #about .ab-photo { max-width: 40rem; }
+  #about .right { margin-inline: auto; text-align: center; }
+  #about .ab-eyebrow { justify-content: center; }
+  #about .ab-lead { margin-inline: auto; }
+  #about .ab-highlights li { text-align: left; }
+}
+@media (max-width: 520px) {
+  #about .ab-photo { max-width: 32rem; padding: .9rem; }
+  #about .ab-photo::before { inset: 1.2rem -1.2rem -1.2rem 1.2rem; }
+  #about .ab-photo-badge { left: 1.8rem; bottom: 1.8rem; }
+  #about .left { padding: 0 1.2rem 1.2rem 0; }
+  #about .ab-lead { font-size: 1.55rem; }
+  #about .ab-highlights { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .ab-photo, #about .ab-highlights li { transition: none; }
+}
