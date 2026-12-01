@@ -385,11 +385,12 @@
         overview: 'Webandcrafts is my current role. I work on accessibility and functional testing for client websites, including accessibility evaluation of the RBI website and functional testing of Shopify-based sites.',
         responsibilities: [
           'Performed accessibility testing of the RBI website using the JAWS screen reader — evaluating keyboard navigation, screen-reader interactions and accessibility-related issues.',
+          'Conducted load testing of the RBI website using JMeter — running 50, 100, 200 and 500 concurrent-user scenarios and analysing response times.',
           'Conducted functional testing of Shopify-based websites — validating application functionality, user workflows and interface behaviour.',
           'Executed test scenarios, documented test results, reported defects and supported retesting and verification of fixes.'
         ],
-        methodologies: ['Accessibility', 'Functional', 'Workflow validation', 'Retesting & verification'],
-        tools: ['JAWS Screen Reader', 'Shopify', 'Manual Testing'],
+        methodologies: ['Accessibility', 'Load / Performance', 'Functional', 'Workflow validation', 'Retesting & verification'],
+        tools: ['JAWS Screen Reader', 'JMeter', 'Shopify', 'Manual Testing'],
         skills: ['Accessibility testing', 'Screen-reader testing', 'E-commerce (Shopify) testing'],
         achievements: []
       }
