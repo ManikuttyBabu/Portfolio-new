@@ -172,15 +172,6 @@
     });
   })();
 
-  /* 8 · Career milestones as releases */
-  (function versions() {
-    var v = { experion: 'release v1 → v3', stackatronix: 'release v4', webandcrafts: 'release v5 · latest' };
-    [].forEach.call(document.querySelectorAll('.ms-card[data-exp]'), function (c) {
-      var tag = v[c.getAttribute('data-exp')];
-      if (tag) c.setAttribute('data-ver', tag);
-    });
-  })();
-
   /* 9 · Magnetic buttons (pointer devices only) */
   (function magnetic() {
     if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;

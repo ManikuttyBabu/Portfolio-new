@@ -344,7 +344,7 @@
         overview: 'Experion Technologies is where my QA career grew from the ground up. Over nearly three years I progressed from Trainee to Associate Test Engineer and then Test Engineer, working across EdTech and Healthcare web and mobile applications in Agile Scrum teams.',
         responsibilities: [
           'Executed 200+ test cases per sprint across web and mobile applications in EdTech and Healthcare domains.',
-          'Developed and maintained 50+ automated regression scripts using Katalon Studio.',
+          'Developed and maintained 150+ automated regression scripts using Katalon Studio.',
           'Ran load and performance tests with JMeter and BlazeMeter (100–500 concurrent users), analysing response times and bottlenecks.',
           'Designed, reviewed and executed functional and regression test cases from requirements and acceptance criteria.',
           'Performed integration, system, smoke, sanity and exploratory testing across application workflows.',

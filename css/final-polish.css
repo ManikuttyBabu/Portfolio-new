@@ -31,3 +31,77 @@
 /* Consistent section rhythm and a calmer footer */
 footer { padding: 3.2rem 2rem !important; font-size: 1.3rem; }
 footer span { font-weight: 600; }
+
+/* ---- Interview-ready refinement pass ---- */
+.nowrap { white-space: nowrap; }
+
+/* Hero: name + title on one line, LinkedIn beside the CTA row, toolkit inline */
+.chara .hero-eyebrow { white-space: nowrap; }
+.chara .hero-cta { align-items: center; flex-wrap: wrap; }
+.hero-btn--icon {
+  display: inline-grid; place-items: center; width: 4.6rem; height: 4.6rem; padding: 0 !important; border-radius: 50%;
+  color: var(--pro-text); background: var(--pro-surface); border: 1px solid var(--pro-line-strong); font-size: 1.7rem;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.hero-btn--icon:hover { color: #fff; background: var(--pro-accent); border-color: var(--pro-accent); transform: translateY(-2px); }
+.chara .hero-kit-social { display: none !important; }
+.chara .hero-kit { display: flex; flex-wrap: nowrap; align-items: center; gap: 1.2rem; }
+.chara .hero-kit-label { width: auto; margin: 0; flex: none; }
+.chara .hero-kit-list { display: flex !important; flex-wrap: nowrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.chara .hero-kit-list li { white-space: nowrap; padding: .6rem .9rem; font-size: 1.2rem; }
+@media (max-width: 1200px) {
+  .chara .hero-kit { flex-wrap: wrap; }
+  .chara .hero-kit-label { width: 100%; }
+  .chara .hero-kit-list { flex-wrap: wrap; }
+}
+@media (max-width: 900px) { .chara .hero-kit-list, .chara .hero-cta { justify-content: center; } }
+
+/* About: title on one line, scaled to fit */
+#about .ab-heading { white-space: nowrap; font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+#about .ab-heading .typeit { white-space: nowrap; }
+#about .left img { aspect-ratio: 1 / 1; object-fit: cover; background: #ece8fa; }
+
+/* Decorative markers and dashes removed */
+.id-index::before { content: none !important; }
+#skills .skills-right h3::before, #skills .skills-right h3::after { content: none !important; display: none !important; }
+.ms-card[data-ver]::after { content: none !important; display: none !important; }
+
+/* How I Test: tighter stages, no long empty runs */
+.tr-stage { min-height: 30vh !important; padding-top: 2rem !important; padding-bottom: 2rem !important; }
+.section.testrun { padding-bottom: 4rem !important; }
+.section.testrun .cov, .testrun + * { margin-top: 0; }
+@media (max-width: 900px) { .tr-stage { min-height: 0 !important; } }
+
+/* Buttons: one style for every case-study / detail action */
+.ov-case-link, .premium-btn-2, .proj-modal-link {
+  border-radius: 999px !important; transition: background .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+.ov-case-link:hover, .premium-btn-2:hover, .proj-modal-link:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(75, 59, 176, .55) !important; }
+.hero-btn { border-radius: 999px !important; }
+
+/* Experience popup: sticky, centred close button and themed scrollbar */
+.exp-modal-dialog { scrollbar-width: thin; scrollbar-color: rgba(75, 59, 176, .45) transparent; scroll-behavior: smooth; }
+.exp-modal-dialog::-webkit-scrollbar { width: 10px; }
+.exp-modal-dialog::-webkit-scrollbar-track { background: transparent; margin: 1.6rem 0; }
+.exp-modal-dialog::-webkit-scrollbar-thumb { background: rgba(75, 59, 176, .35); border-radius: 999px; border: 3px solid var(--pro-surface); }
+.exp-modal-dialog::-webkit-scrollbar-thumb:hover { background: var(--pro-accent); }
+.exp-modal-close {
+  position: sticky !important; top: 1.4rem; float: right; margin: 1.4rem 1.4rem -5.4rem 0;
+  width: 4rem !important; height: 4rem !important; font-size: 0 !important; padding: 0;
+  box-shadow: 0 4px 14px -6px rgba(28, 26, 40, .3);
+}
+.exp-modal-close::before, .exp-modal-close::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 1.6rem; height: 2px; border-radius: 2px; background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.exp-modal-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.exp-modal-close:hover { color: #fff !important; background: var(--pro-accent) !important; border-color: var(--pro-accent) !important; transform: rotate(90deg); }
+.exp-modal-head { padding-right: 7rem; }
+@media (max-width: 560px) { .exp-modal-head { padding-right: clamp(2rem, 3vw, 3rem); padding-top: 5.6rem; } }
+
+/* Performance graph: cleaner frame */
+.ov-chart { padding: 1.6rem 1.6rem 1.2rem; }
+.ov-chart figcaption { justify-content: flex-start; }
+/* Toolkit: label above, chips in one line beside nothing else so it never runs into the avatar */
+.chara .hero-kit { flex-wrap: wrap; }
+.chara .hero-kit-label { width: 100%; }
