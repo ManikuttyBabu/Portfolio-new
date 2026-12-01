@@ -207,3 +207,39 @@ kbd { background: var(--pro-surface) !important; color: var(--pro-text) !importa
   .terminal-label { color: var(--pro-text) !important; }
 }
 .skills-ilt span { color: var(--pro-text) !important; }
+
+/* Expertise: Priority 2 and 3 get the same highlighted badge, icon and card as Priority 1 */
+.xp-priority, .xp-priority--1, .xp-priority--2, .xp-priority--3 {
+  background: var(--pro-accent) !important; color: #fff !important; border-color: transparent !important;
+}
+.xp-icon, .xp-detail[data-key] .xp-icon {
+  background: var(--pro-surface-2) !important; color: var(--pro-accent) !important; border: 1px solid var(--pro-line-strong) !important;
+}
+.xp-detail[data-key] .xp-card { border-color: var(--pro-line) !important; }
+.xp-detail[data-key="manual"] .xp-card::before, .xp-detail[data-key="automation"] .xp-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60rem 30rem at 85% -10%, rgba(93, 228, 199, 0.14), transparent 60%);
+}
+
+/* How I Test: coverage percentages were pale lavender on white */
+.cov-cell::after { color: var(--pro-accent) !important; opacity: 1 !important; font-weight: 600; }
+
+/* Menu bar: soft violet tint matching the accent, active item as a violet pill */
+.nav, .nav.fix-nav {
+  background: rgba(240, 236, 252, 0.92) !important;
+  border-bottom: 1px solid rgba(75, 59, 176, 0.16) !important;
+  box-shadow: 0 6px 20px -12px rgba(75, 59, 176, 0.25) !important;
+}
+@media (min-width: 769px) {
+  .nav-list .nav-link { padding: .7rem 1.4rem !important; border-radius: 999px !important; transition: background .2s ease, color .2s ease; }
+  .nav-list .nav-link:hover { background: rgba(75, 59, 176, 0.10) !important; color: var(--pro-accent) !important; }
+  .nav-list .nav-link.is-active { background: var(--pro-accent) !important; color: #fff !important; }
+  .nav-list .nav-link.is-active::after, .nav-indicator { display: none !important; }
+}
+@media (max-width: 768px) {
+  .top-nav { background: rgba(240, 236, 252, 1) !important; }
+  .menu .nav-link.is-active { background: var(--pro-accent) !important; color: #fff !important; border-color: transparent !important; }
+  .menu .nav-link.is-active::before { color: #fff !important; }
+  .menu .nav-link:hover { background: rgba(75, 59, 176, 0.08) !important; }
+}
+.menu .nav-indicator, .menu .nav-link.is-active::after { display: none !important; }
