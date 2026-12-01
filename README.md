@@ -1,4 +1,4 @@
-# Nidhin's portfolio
+#Manis portfolio
 
 A portfolio website that preserves the character hero, split background,
 floating symbols, cards, interactive chart, guestbook, and both games.
@@ -91,8 +91,6 @@ The API validates input, uses conditional writes to prevent concurrent-note loss
 checks submission origins, rate-limits posting, and keeps private metadata out of responses.
 No email or Netlify secrets are exposed in frontend code.
 
-References: [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/),
-[FormSubmit AJAX](https://formsubmit.co/ajax-documentation).
 
 ## Performance and appearance
 
