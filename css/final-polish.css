@@ -152,3 +152,5 @@ html:not(.hero-in) .hero-cta .hero-btn--icon { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .contact .gi-head.is-waving .gi-wave { animation: none; } }
 .contact .left > div.gi-head:not(.icons1234):not(.ov-avail) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.form .form-status { transition: opacity .4s ease; }
+.form .form-status.is-hiding { opacity: 0; }

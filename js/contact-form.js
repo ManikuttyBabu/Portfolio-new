@@ -14,9 +14,18 @@
   status.setAttribute('aria-live', 'polite');
   button.insertAdjacentElement('afterend', status);
 
+  var hideTimer;
   function show(kind, text) {
+    clearTimeout(hideTimer);
     status.className = 'form-status is-' + kind;
     status.textContent = text;
+    // The success note clears itself after 10 seconds
+    if (kind === 'ok') {
+      hideTimer = setTimeout(function () {
+        status.classList.add('is-hiding');
+        setTimeout(function () { status.className = 'form-status'; status.textContent = ''; }, 400);
+      }, 10000);
+    }
   }
 
   form.addEventListener('submit', function (e) {
