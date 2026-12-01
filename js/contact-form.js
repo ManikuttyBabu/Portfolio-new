@@ -1,10 +1,10 @@
-/* Contact form: sends in the background through FormSubmit's AJAX endpoint,
+/* Contact form: sends in the background through Web3Forms,
    shows a sending state and an inline result instead of leaving the page. */
 (function () {
   var form = document.querySelector('.contact form.form');
   if (!form || !window.fetch) return;
 
-  var endpoint = form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var endpoint = form.getAttribute('action');
   var button = form.querySelector('button[type="submit"]');
   var label = button.textContent;
 
@@ -30,20 +30,18 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form.querySelector('[name="_honey"]').value) return; // bot filled the hidden field
+    if (form.querySelector('[name="botcheck"]').checked) return; // bot ticked the hidden box
 
     var data = new FormData(form);
     var name = (data.get('name') || '').toString().trim();
-    data.set('_subject', 'Portfolio contact: ' + (name || 'new message'));
-    data.set('_template', 'table');
-    data.set('_captcha', 'false');
+    data.set('subject', 'Portfolio contact: ' + (name || 'new message'));
 
     button.disabled = true;
     button.classList.add('is-sending');
     button.innerHTML = '<span class="form-spinner" aria-hidden="true"></span>Sending…';
     show('pending', '');
 
-    // FormSubmit can take a few seconds: keep the visitor informed while it works
+    // If the service is slow: keep the visitor informed while it works
     var slow = [
       setTimeout(function () { show('pending', 'Still sending, almost there…'); }, 2000),
       setTimeout(function () { show('pending', 'Taking a little longer than usual. Please keep this page open…'); }, 7000)
