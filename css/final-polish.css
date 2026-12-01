@@ -125,3 +125,10 @@ html:not(.hero-in) .hero-cta .hero-btn--icon { opacity: 0; }
 /* How I Test: clear gap between the stages and the coverage card below */
 .section.testrun .cov { margin-top: 6rem !important; }
 @media (max-width: 900px) { .section.testrun .cov { margin-top: 4rem !important; } }
+
+/* Dino game: no focus ring or text/tap highlight while playing */
+#myr-dino-game, #myr-dino-game * {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#myr-dino-game:focus, #myr-dino-game:focus-visible, #myr-dino-game *:focus { outline: none !important; box-shadow: none !important; }
+#myr-dino-game::selection, #myr-dino-game *::selection { background: transparent; }
