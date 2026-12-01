@@ -121,3 +121,7 @@ html:not(.hero-in) .hero-cta .hero-btn--icon { opacity: 0; }
   transform: translate(-50%, calc(-50% + 8px));
 }
 #services .proj-card:hover .proj-media::before { transform: translate(-50%, -50%); background: var(--pro-accent); }
+
+/* How I Test: clear gap between the stages and the coverage card below */
+.section.testrun .cov { margin-top: 6rem !important; }
+@media (max-width: 900px) { .section.testrun .cov { margin-top: 4rem !important; } }
