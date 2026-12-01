@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
-for (const entry of ['index.html', 'index.js', 'style.css', 'package.json', 'netlify.toml', ...fs.readdirSync(path.join(root, 'css')).map(name => `css/${name}`), ...fs.readdirSync(path.join(root, 'js')).map(name => `js/${name}`)]) {
+for (const entry of ['index.html', 'index.js', 'style.css', 'package.json', ...fs.readdirSync(path.join(root, 'css')).map(name => `css/${name}`), ...fs.readdirSync(path.join(root, 'js')).map(name => `js/${name}`)]) {
   if (/^(<<<<<<<|=======|>>>>>>>)\s/m.test(fs.readFileSync(path.join(root, entry), 'utf8'))) {
     throw new Error(`Unresolved merge conflict in ${entry}`);
   }
@@ -23,6 +23,8 @@ for (const [, reference] of source.matchAll(/(?:src|href)="([^"]+)"/g)) {
 for (const file of ['index.js', ...fs.readdirSync(path.join(root, 'js')).map(name => `js/${name}`)]) {
   new vm.Script(fs.readFileSync(path.join(root, file), 'utf8'), { filename: file });
 }
+// Start from an empty dist/ so deleted files never linger in the published site.
+fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 // Only publish the static site, never repository metadata or test scripts.
 for (const entry of ['index.html', 'index.js', 'style.css', 'css', 'js', 'images', 'sound']) {

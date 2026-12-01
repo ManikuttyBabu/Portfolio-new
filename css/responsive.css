@@ -23,7 +23,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--site-accent); outline-offset: 5px; }
 section[id] { scroll-margin-top: 1rem; }
 .container { width: min(114rem, calc(100% - 4rem)); padding-inline: 0; }
-.section, .profile-section1, .skills-section, .guestbook,
+.section, .profile-section1, .skills-section,
 #skills1234, #myr-dino-game, #funny-thoughts-section {
   background: var(--site-bg) !important;
   color: var(--site-text);
@@ -37,8 +37,8 @@ section[id] { scroll-margin-top: 1rem; }
 .about-center > *, .skills-center > *, .contact-center > * { min-width: 0; }
 .about-center .left img { height: auto; max-height: 45rem; object-fit: contain; }
 .about-center p, .skills-right p, .contact-center p { color: var(--site-muted) !important; }
-.about123-card, .skill-card1234, .chart-container, .guestbook-header,
-.guestbook-form, .messages-container, .score-item, .box123-popup-content {
+.about123-card, .skill-card1234, .chart-container,
+.messages-container, .score-item, .box123-popup-content {
   background: var(--site-surface); border: 1px solid var(--site-border);
 }
 .profile-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 114rem; }
@@ -50,7 +50,7 @@ section[id] { scroll-margin-top: 1rem; }
 .skill-card1234 h3 { font-size: 1.7rem; }
 .skills-section { gap: 4rem; }
 .chart-fallback { width: 100%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#00e5e5 0% 35%, #4a7eff 35% 65%, #a36bf4 65% 80%, #f5c07a 80% 100%); position: relative; }
-.chart-fallback::after { content: ''; position: absolute; inset: 20%; border-radius: 50%; background: var(--site-surface) url('../images/optimized/nidhiHead.webp') center / 45% auto no-repeat; }
+.chart-fallback::after { content: ''; position: absolute; inset: 20%; border-radius: 50%; background: var(--site-surface); }
 .skill-btn { background: var(--site-surface); }
 .skills-right .premium-btn-2 { align-self: flex-start; }
 .header, .header .navigation { pointer-events: none; }
@@ -61,33 +61,6 @@ section[id] { scroll-margin-top: 1rem; }
 .nav-link { color: var(--site-text); }
 .menu .close { font-size: 3rem; }
 .top-reveal .hint { color: #ded0f2; }
-.guestbook { min-height: 0; padding-block: 4rem; }
-.guestbook-container { max-width: 72rem; padding: 2rem !important; }
-.guestbook .header-content h2 { font-size: 2.6rem; }
-.guestbook .header-content p, .guestbook .no-messages p { font-size: 1.5rem; color: var(--site-muted); }
-.guestbook .form-input, .guestbook .form-textarea { font-size: 1.6rem; }
-.guestbook .form-input::placeholder, .guestbook .form-textarea::placeholder { color: #b4b3bf; opacity: 1; }
-.guestbook .message-item { font-family: 'Poppins', sans-serif; }
-.guestbook .submit-btn { font-size: 1.5rem; min-height: 44px; }
-.guestbook .message-stats, .guestbook .message-header, .guestbook .delete-btn { font-size: 1.3rem; }
-.guestbook .message-timestamp { color: var(--site-muted); }
-.guestbook .reactions { flex-wrap: wrap; }
-.guestbook .reaction-emoji { min-width: 44px; min-height: 44px; font-size: 2rem; }
-.guestbook .reaction-option input:focus-visible + .reaction-emoji { outline: 2px solid var(--site-accent); }
-.guestbook-note { font-size: 1.3rem; color: var(--site-muted); margin-bottom: 1.6rem; }
-.guestbook-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.guestbook-counter { text-align: right; font-size: 1.2rem; color: var(--site-muted); margin-top: 0.4rem; }
-.guestbook-status { min-height: 4.5rem; font-size: 1.35rem; margin-top: 1rem; color: var(--site-muted); }
-.guestbook-status[data-state="success"] { color: #a4e5bd; }
-.guestbook-status[data-state="error"] { color: #ffb6b6; }
-.guestbook-feed-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
-.guestbook-feed-header h3 { font-size: 1.7rem; }
-#guestbook-refresh, #guestbook-more { min-height: 44px; padding: 0.7rem 1.4rem; border: 1px solid var(--site-border); background: var(--site-surface); color: var(--site-text); border-radius: 10px; font-size: 1.3rem; cursor: pointer; }
-#guestbook-more { margin-top: 1.6rem; }
-.guestbook button:disabled { opacity: 0.6; cursor: wait; transform: none; }
-.guestbook .message-header { flex-wrap: wrap; gap: 0.6rem; }
-.guestbook .message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.guestbook .message-author { overflow-wrap: anywhere; }
 .portfolios .portfolio-item { overflow: hidden; min-width: 0; }
 .portfolios .portfolio-item img { display: block; }
 .portfolios .portfolio-item .hover-items { padding: 1.6rem; text-align: center; }
@@ -149,9 +122,8 @@ canvas#gameCanvas { width: 100%; height: auto; border-color: #00ff7f; box-shadow
   transition: border-color 180ms ease, color 180ms ease;
 }
 .game-section .quote-display.show { border-color: var(--site-accent); color: var(--site-text); }
-.port-text, .right p, .guestbook .no-messages, .guestbook .message-timestamp { color: var(--site-muted); }
+.port-text, .right p { color: var(--site-muted); }
 .port-text a, .contact-center .icons1234 a, .message-author { color: var(--site-accent); }
-.guestbook .header-content h2 { background: none; -webkit-text-fill-color: var(--site-text); color: var(--site-text); }
 .skills-box h4, .skill-card1234 h3 { color: var(--site-text); }
 #myr-dino-game { max-width: 84rem !important; padding: 2rem !important; }
 #myrGameCanvas { height: auto !important; aspect-ratio: 4 / 1; touch-action: none; }
@@ -206,7 +178,6 @@ footer { padding: 2rem; background: var(--site-bg); border-top: 1px solid var(--
   .profile-wrap { grid-template-columns: minmax(0, 1fr); }
   .about123-card { width: 100%; }
   .skills-section { gap: 2rem; padding: 3rem 1.6rem; }
-  .guestbook-container { padding: 1.6rem !important; }
   .game-container { display: block; }
   .game-controls { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; padding: 1.6rem; }
   .game-controls label { display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
@@ -218,8 +189,6 @@ footer { padding: 2rem; background: var(--site-bg); border-top: 1px solid var(--
 @media (max-width: 480px) {
   .portfolios, .skills-container1234 { grid-template-columns: minmax(0, 1fr); }
   #skills1234 { padding-inline: 1.6rem; }
-  .guestbook .header-content h2 { font-size: 2.2rem; }
-  .guestbook-header { flex-wrap: wrap; gap: 1.5rem; }
   .game-controls .premium-btn { width: 100%; }
 }
 @media (hover: none), (max-width: 768px) {

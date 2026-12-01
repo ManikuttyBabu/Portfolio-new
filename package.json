@@ -1,16 +1,12 @@
 {
-  "name": "nydh-portfolio",
+  "name": "manikutty-babu-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Nidhin's responsive static portfolio",
+  "description": "Portfolio of Manikutty Babu, Software Test Engineer",
   "scripts": {
     "dev": "node scripts/server.cjs",
     "build": "node scripts/build.cjs",
     "preview": "node scripts/server.cjs --dist",
-    "test": "node scripts/check-games.cjs && node --test tests/guestbook.test.mjs",
-    "test:browser": "node scripts/check-site.cjs"
-  },
-  "dependencies": {
-    "@netlify/blobs": "11.1.3"
+    "test": "node scripts/check-games.cjs"
   }
 }
