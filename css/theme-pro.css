@@ -1,0 +1,237 @@
+/* =====================================================================
+   Professional theme — loaded LAST. Visual layer only (no layout or behaviour changes).
+   Principles: one accent, hairline borders, flat solid fills, quiet motion, clear type scale.
+   1rem = 10px.
+   ===================================================================== */
+:root {
+  /* Core palette */
+  --pro-bg: #09090d;
+  --pro-bg-2: #0e0e14;
+  --pro-surface: #121219;
+  --pro-surface-2: #181821;
+  --pro-line: rgba(255, 255, 255, 0.08);
+  --pro-line-strong: rgba(255, 255, 255, 0.14);
+  --pro-text: #ededf2;
+  --pro-muted: #9d9cae;
+  --pro-subtle: #6e6d80;
+  --pro-accent: #a994f5;          /* refined lavender: the only brand colour */
+  --pro-accent-hover: #bcabf8;
+  --pro-accent-soft: rgba(169, 148, 245, 0.12);
+  --pro-ink: #0b0b10;             /* text on accent */
+  --pro-ok: #5ed3b8;              /* status only (pass, current, available) */
+  --pro-radius: 1.2rem;
+  --pro-radius-lg: 1.6rem;
+  --pro-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.35);
+  --pro-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pro-display: 'Space Grotesk', 'Inter', sans-serif;
+  --pro-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Re-point the existing tokens so every component inherits the theme */
+  --site-bg: var(--pro-bg);
+  --site-surface: var(--pro-surface);
+  --site-border: var(--pro-line);
+  --site-text: var(--pro-text);
+  --site-muted: var(--pro-muted);
+  --site-accent: var(--pro-accent);
+  --customColor: var(--pro-accent);
+  --xp-accent: var(--pro-accent);
+  --xp-accent-2: var(--pro-ok);
+  --xp-ink: var(--pro-bg);
+  --xp-glass: rgba(255, 255, 255, 0.03);
+  --xp-glass-border: var(--pro-line);
+  --xp-shadow: var(--pro-shadow);
+  --id-lav: var(--pro-accent);
+  --id-blue: var(--pro-accent);
+  --id-cyan: var(--pro-ok);
+  --id-pass: var(--pro-ok);
+  --id-grad: linear-gradient(90deg, var(--pro-accent), var(--pro-accent));
+  --id-line: var(--pro-line);
+}
+
+/* ---------- Typography ---------- */
+body,
+.section, .profile-section1, .skills-section, #skills1234, #funny-thoughts-section {
+  font-family: var(--pro-sans) !important;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+body { background: var(--pro-bg); color: var(--pro-text); }
+h1, h2, h3, .title h1, .hero-headline, .ov-h, .xp-title, .tr-stage h3, .cov-cell h3, .ms-company, .proj-title {
+  font-family: var(--pro-display) !important; letter-spacing: -0.02em;
+}
+p, li, dd { color: inherit; }
+::selection { background: rgba(169, 148, 245, 0.3); color: #fff; }
+* { scrollbar-color: #2a2a36 var(--pro-bg); }
+*::-webkit-scrollbar-thumb { background: #2a2a36; }
+*::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+
+/* Section headings: confident type, no decorative underline bar */
+.title { margin-bottom: 4.8rem; }
+.title h1 { font-size: clamp(3rem, 4.2vw, 4.2rem) !important; font-weight: 600; color: var(--pro-text); line-height: 1.1; }
+.title h1::after { display: none; }
+.title h1 span { color: var(--pro-accent) !important; }
+.id-index { color: var(--pro-subtle); letter-spacing: 0.24em; }
+.id-index::before { color: var(--pro-accent); }
+.expertise-intro, .journey-intro, .testrun-intro, .port-text span, .port-text { color: var(--pro-muted) !important; }
+
+/* Flat page: every section shares one calm background */
+.section, .expertise, .theme, .journey, .arcade-intro, .ov, #funny-thoughts-section, footer {
+  background: var(--pro-bg) !important;
+}
+.section + .section, .ov + .section { border-top: 1px solid var(--pro-line); }
+
+/* ---------- Navigation ---------- */
+.nav.fix-nav { background: rgba(9, 9, 13, 0.82) !important; backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--pro-line); box-shadow: none !important; }
+.nav-link:link, .nav-link:visited { color: var(--pro-muted) !important; font-weight: 500; font-family: var(--pro-sans); }
+.nav-link:hover, .nav-list .nav-link.is-active { color: var(--pro-text) !important; }
+.nav-indicator, .nav-list .nav-link.is-active::after { background: var(--pro-accent) !important; height: 2px !important; }
+.logo h1, .logo h1 span { font-family: var(--pro-display); letter-spacing: -0.02em; }
+.logo h1 span { color: var(--pro-accent) !important; }
+.hamburger { border-color: var(--pro-line-strong) !important; background: var(--pro-surface) !important; box-shadow: none !important; }
+
+/* ---------- Hero ---------- */
+.chara {
+  background:
+    radial-gradient(70rem 50rem at 78% 30%, rgba(169, 148, 245, 0.10), transparent 60%),
+    linear-gradient(180deg, #0b0b11 0%, var(--pro-bg) 100%) !important;
+}
+.floating-symbol { display: none; }                 /* decorative noise removed */
+.avatar-glow { opacity: 0.35 !important; filter: saturate(0.6); }
+.hero-content { text-shadow: none; font-family: var(--pro-sans); }
+.hero-eyebrow { color: var(--pro-muted); letter-spacing: 0.2em; font-size: 1.2rem; font-weight: 500; }
+.hero-eyebrow-dot { background: var(--pro-ok); animation: none; box-shadow: 0 0 0 4px rgba(94, 211, 184, 0.15); }
+.hero-headline { font-weight: 600; }
+.hero-headline-lead {
+  background: none !important; -webkit-text-fill-color: var(--pro-text) !important; color: var(--pro-text) !important;
+  font-weight: 600; letter-spacing: -0.03em;
+}
+.hero-headline-sub { color: var(--pro-accent); font-weight: 500; letter-spacing: -0.01em; }
+.hero-intro { color: var(--pro-muted); }
+.hero-intro strong { color: var(--pro-text); font-weight: 600; }
+.hero-tag { color: var(--pro-muted); background: transparent; border-color: var(--pro-line-strong); backdrop-filter: none; font-weight: 500; }
+.hero-tag--primary { color: var(--pro-text); background: var(--pro-accent-soft); border-color: rgba(169, 148, 245, 0.35); }
+.sig-readout { background: var(--pro-surface); border-color: var(--pro-line); backdrop-filter: none; }
+.sig-word { background: none; -webkit-text-fill-color: var(--pro-text); color: var(--pro-text); }
+.iconsss a, .icons1234 a { color: var(--pro-muted) !important; transition: color .2s ease; }
+.iconsss a:hover, .icons1234 a:hover { color: var(--pro-text) !important; }
+
+/* Peek character hint: keep the feature, drop the handwriting */
+.hint, .hint-text { font-family: var(--pro-sans) !important; color: var(--pro-muted) !important; font-size: 1.15rem !important; text-shadow: none !important; }
+.hint .arrow { color: var(--pro-accent) !important; }
+
+/* ---------- Buttons: one primary style, one secondary style ---------- */
+.hero-btn, .premium-btn-1, .premium-btn-2, .ov-case-link {
+  font-family: var(--pro-sans) !important; font-size: 1.4rem !important; font-weight: 600 !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+  border-radius: 1rem !important; box-shadow: none !important; backdrop-filter: none !important;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease !important;
+}
+.hero-btn--primary, .premium-btn-1, .premium-btn-2, .ov-case-link {
+  background: var(--pro-accent) !important; color: var(--pro-ink) !important; border: 1px solid var(--pro-accent) !important;
+}
+.hero-btn--primary:hover, .premium-btn-1:hover, .premium-btn-2:hover, .ov-case-link:hover {
+  background: var(--pro-accent-hover) !important; border-color: var(--pro-accent-hover) !important; transform: translateY(-1px);
+}
+.hero-btn--ghost { background: transparent !important; color: var(--pro-text) !important; border: 1px solid var(--pro-line-strong) !important; }
+.hero-btn--ghost:hover { border-color: rgba(255, 255, 255, 0.3) !important; background: rgba(255, 255, 255, 0.03) !important; transform: translateY(-1px); }
+.premium-btn-1::before, .premium-btn-2::before { display: none; }   /* no shine sweep */
+.premium-btn-1, .premium-btn-2 { padding: 1.2rem 2rem !important; }
+
+/* ---------- Cards: one surface language everywhere ---------- */
+.ov-card, .xp-card, .proj-card, .ms-card, .skill-card1234, .tr-console, .cov, .ov-avail,
+.contact .left > div:not(.icons1234):not(.ov-avail), .form, .proj-modal-dialog, .exp-modal-dialog, .box123-popup-content {
+  background: var(--pro-surface) !important;
+  border: 1px solid var(--pro-line) !important;
+  box-shadow: var(--pro-shadow) !important;
+  backdrop-filter: none !important;
+}
+.ms-card--current { border-color: rgba(94, 211, 184, 0.35) !important; }
+.ms-card:hover, .ms-card:focus-visible, .proj-card:hover, .skill-card1234:hover { border-color: var(--pro-line-strong) !important; }
+.milestone.jw-here .ms-card { border-color: rgba(169, 148, 245, 0.45) !important; }
+
+/* Badges and chips: flat, quiet */
+.xp-priority--1, .grow-step--top, .ms-badge, .jw-current, .proj-cat {
+  background: var(--pro-accent) !important; color: var(--pro-ink) !important; border-color: transparent !important;
+}
+.ms-badge { background: var(--pro-ok) !important; }
+.ms-badge i { animation: none !important; box-shadow: none !important; }      /* fixes the black square beside "CURRENT" */
+.xp-chips li, .xp-tools li, .grow-step, .ov-badges li, .proj-modal-chips li, .exp-chips li, .ms-mode {
+  background: rgba(255, 255, 255, 0.03) !important; border-color: var(--pro-line-strong) !important;
+}
+.ms-logo, .exp-modal-logo, .xp-detail[data-key="performance"] .xp-icon {
+  background: var(--pro-surface-2) !important; color: var(--pro-accent) !important; border: 1px solid var(--pro-line-strong);
+}
+
+/* ---------- Expertise orbital: same behaviour, calmer finish ---------- */
+.xp-node { background: var(--pro-surface) !important; border-color: var(--pro-line-strong) !important; box-shadow: none !important; }
+.xp-node:hover { border-color: var(--pro-accent) !important; box-shadow: none !important; }
+.xp-node.is-center { background: var(--pro-accent) !important; border-color: var(--pro-accent) !important; box-shadow: 0 0 0 0.6rem var(--pro-accent-soft) !important; }
+.xp-ring { border-color: var(--pro-line) !important; }
+.xp-orbit-glow { opacity: 0.25 !important; }
+
+/* ---------- Career trail & pins ---------- */
+.ms-pin { background: var(--pro-surface) !important; border-color: var(--pro-accent) !important; box-shadow: 0 0 0 6px var(--pro-bg) !important; }
+.ms-pin--current { background: var(--pro-ok) !important; border-color: var(--pro-ok) !important; color: var(--pro-ink) !important; animation: none !important; }
+.jw-trail-base { stroke: rgba(255, 255, 255, 0.05); }
+.jw-trail-line { stroke: rgba(169, 148, 245, 0.45); }
+.jw-plat { fill: rgba(255, 255, 255, 0.03); stroke: var(--pro-line-strong); }
+.jw-bubble { background: var(--pro-surface-2) !important; border-color: var(--pro-line-strong) !important; backdrop-filter: none; }
+
+/* ---------- Skills bars & legacy neon ---------- */
+.skills-bar { background: var(--pro-accent) !important; box-shadow: none !important; }
+.skills-ilt { background: rgba(255, 255, 255, 0.06) !important; }
+.icon-wrap1234 { background: var(--pro-accent-soft) !important; color: var(--pro-accent) !important; box-shadow: none !important; border-color: transparent !important; }
+.skill-card1234 h3 { color: var(--pro-text) !important; }
+.skill-card1234 p, .skills-right p { color: var(--pro-muted) !important; }
+
+/* ---------- Identity / overview layers: tone down to the single accent ---------- */
+.id-coverage i { box-shadow: none; }
+.tr-stage.is-active h3 { background: none; -webkit-text-fill-color: var(--pro-text); color: var(--pro-text); }
+.tr-stage.is-active::before { background: var(--pro-accent); border-color: var(--pro-accent); box-shadow: 0 0 0 5px var(--pro-accent-soft); }
+.tr-gauge-fg { stroke: var(--pro-accent); }
+.cov-cell { background: var(--pro-surface) !important; }
+.cov-cell:hover { background: var(--pro-surface-2) !important; }
+.cov-cell--lead { background: linear-gradient(180deg, rgba(169, 148, 245, 0.08), transparent 70%), var(--pro-surface) !important; }
+.cov-tag, .ov-kicker, .ov-more, .ov-avail-links a { color: var(--pro-accent) !important; }
+.ov-rt { stroke: var(--pro-accent); }
+.ov-users { stroke: rgba(255, 255, 255, 0.25); }
+.k--rt { background: var(--pro-accent); }
+.k--u { background: repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 4px, transparent 4px 8px); }
+.ov-metrics b { color: var(--pro-text); }
+.ov-metrics i, .ov-stat > i { color: var(--pro-accent); }
+.ov-chart { background-color: var(--pro-bg-2) !important; }
+.ov-demo { color: var(--pro-muted); border-color: var(--pro-line-strong); background: transparent; }
+.ov-demo-dot { background: var(--pro-subtle); }
+
+/* ---------- Contact & form ---------- */
+.form input, .form textarea {
+  background: var(--pro-bg-2) !important; border: 1px solid var(--pro-line-strong) !important; color: var(--pro-text) !important;
+  border-radius: 1rem !important; box-shadow: none !important; font-family: var(--pro-sans) !important;
+}
+.form input:focus, .form textarea:focus { border-color: var(--pro-accent) !important; outline: none; box-shadow: 0 0 0 3px var(--pro-accent-soft) !important; }
+.contact .icon { background: var(--pro-accent-soft) !important; color: var(--pro-accent) !important; }
+.contact h3 { color: var(--pro-subtle) !important; }
+
+/* Arcade intro and quotes keep their content, adopt the type scale */
+.arcade-badge { background: var(--pro-accent-soft) !important; color: var(--pro-accent) !important; border-color: transparent !important; }
+.arcade-title span { color: var(--pro-accent) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+#funny-thoughts-section h2 { font-family: var(--pro-mono) !important; font-size: 1.2rem !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--pro-subtle) !important; }
+#funny-quote-box { color: var(--pro-text) !important; font-style: normal !important; font-family: var(--pro-display) !important; }
+
+footer { border-top: 1px solid var(--pro-line); color: var(--pro-subtle); }
+footer span { color: var(--pro-accent) !important; }
+
+/* Focus: visible, consistent, accessible */
+:focus-visible { outline: 2px solid var(--pro-accent) !important; outline-offset: 3px; }
+
+/* ---------- Fixes after review ---------- */
+.xp-tools li { background: var(--pro-accent-soft) !important; color: var(--pro-text) !important; border: 1px solid rgba(169, 148, 245, 0.3); }
+.form { padding: 2.8rem !important; border-radius: var(--pro-radius-lg) !important; }
+.form h2 { font-size: 2rem; margin-bottom: 1.6rem; }
+.contact .left > div:not(.icons1234):not(.ov-avail) { border-radius: var(--pro-radius) !important; }
+.proj-link, .proj-modal-link {
+  background: var(--pro-accent) !important; color: var(--pro-ink) !important; box-shadow: none !important;
+  border-radius: 1rem !important; font-family: var(--pro-sans); font-weight: 600;
+}
+.proj-link:hover, .proj-modal-link:hover { background: var(--pro-accent-hover) !important; }
+.port-text, .port-text span { font-size: 1.6rem !important; line-height: 1.6; }

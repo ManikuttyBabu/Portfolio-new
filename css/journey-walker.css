@@ -1,0 +1,133 @@
+/* Career Journey: walking QA Engineer layer. Absolutely positioned, so no layout shift. */
+.jw-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+/* Walker anchor = feet centre on the road (0×0 box moved by transform). */
+.jw { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+.jw-char {
+  position: absolute; left: -2.1rem; bottom: 0; width: 4.2rem; height: 6.3rem;
+  transition: filter .5s ease;
+}
+.jw-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.jw-shadow {
+  position: absolute; left: -1.5rem; bottom: -.5rem; width: 3rem; height: .9rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .65), transparent);
+}
+
+/* Facing: front view walking down the page, back view walking up. */
+.jw-back { opacity: 0; }
+.jw.is-up .jw-back { opacity: 1; }
+.jw.is-up .jw-front { opacity: 0; }
+
+/* Walk cycle (paused unless .is-walking) */
+.jw-leg, .jw-arm, .jw-body { transform-box: fill-box; }
+.jw-leg { transform-origin: 50% 0; }
+.jw-arm { transform-origin: 50% 8%; }
+.jw.is-walking .jw-leg--l { animation: jw-leg .56s ease-in-out infinite; }
+.jw.is-walking .jw-leg--r { animation: jw-leg .56s ease-in-out infinite -.28s; }
+.jw.is-walking .jw-arm--l { animation: jw-arm .56s ease-in-out infinite -.28s; }
+.jw.is-walking .jw-arm--r { animation: jw-arm .56s ease-in-out infinite; }
+.jw.is-walking .jw-body { animation: jw-bob .28s ease-in-out infinite alternate; }
+@keyframes jw-leg { 0%, 100% { transform: scaleY(1) translateY(0); } 50% { transform: scaleY(.84) translateY(-1px); } }
+@keyframes jw-arm { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(-9deg); } }
+@keyframes jw-bob { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+
+/* Gentle wave on arrival (greeting) */
+.jw.has-bubble:not(.is-walking) .jw-arm--r { animation: jw-wave 1.4s ease-in-out 1; transform-origin: 50% 8%; }
+@keyframes jw-wave { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-150deg); } 50% { transform: rotate(-125deg); } }
+
+/* Current position glow */
+.jw.is-current:not(.is-walking) .jw-char { filter: drop-shadow(0 0 8px rgba(93, 228, 199, .65)); }
+
+/* Speech bubble, placed on the side away from the card */
+.jw-bubble {
+  position: absolute; top: -4.6rem; width: max-content; max-width: 22rem;  /* level with the walker, in the empty half */
+  display: grid; gap: .5rem; padding: 1rem 1.3rem; border-radius: 1.2rem;
+  background: rgba(20, 16, 32, .92); border: 1px solid rgba(185, 140, 255, .35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(6px) scale(.96);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.jw.is-right .jw-bubble { left: 3.4rem; transform-origin: 0 50%; }
+.jw.is-left .jw-bubble { right: 3.4rem; transform-origin: 100% 50%; }
+.jw.has-bubble:not(.is-walking) .jw-bubble { opacity: 1; transform: none; transition-delay: .15s; }
+.jw-bubble-title { font: 700 1.35rem/1.2 'Space Grotesk', sans-serif; color: #fff; }
+.jw-bubble-body { font-size: 1.15rem; color: #cfc8de; }
+.jw-path i { font-style: normal; color: #5de4c7; margin: 0 .2rem; }
+.jw-pos i { color: #5de4c7; margin-right: .3rem; }
+.jw-current {
+  display: inline-block; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #0b0b11; padding: .3rem .8rem; border-radius: 999px; background: linear-gradient(135deg, #c9a9ff, #5de4c7);
+}
+
+/* Footsteps */
+.jw-step {
+  position: absolute; top: -.25rem; left: -.25rem; width: .5rem; height: .7rem; border-radius: 50%;
+  background: rgba(201, 179, 255, .55); animation: jw-step 1.1s ease-out forwards;
+}
+@keyframes jw-step { from { opacity: .8; } to { opacity: 0; } }
+
+/* Highlight the milestone being visited (card styling only; content untouched) */
+.milestone .ms-card { transition: transform .3s ease, border-color .4s ease, box-shadow .4s ease; }
+.milestone.jw-here .ms-card { border-color: rgba(93, 228, 199, .45); box-shadow: 0 26px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(93, 228, 199, .18); }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .jw-char { left: -1.8rem; width: 3.6rem; height: 5.4rem; }
+  .jw-bubble { max-width: 17rem; }
+}
+/* Mobile: compact walker on the left-hand timeline; bubbles would cover cards, so the card highlight carries the moment. */
+@media (max-width: 760px) {
+  .jw-char { left: -1.2rem; width: 2.4rem; height: 3.6rem; }
+  .jw-shadow { left: -1rem; width: 2rem; }
+  .jw-bubble { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jw *, .jw-step { animation: none !important; }
+}
+
+/* ---------- Winding career trail (replaces the straight glowing road) ---------- */
+.roadmap.jw-trail-on .road { visibility: hidden; }          /* kept in the DOM: its position anchors the trail */
+.roadmap.jw-trail-on .road-fill,
+.roadmap.jw-trail-on .road-spark { display: none; animation: none; }  /* no travelling light */
+.jw-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.jw-trail-base { fill: none; stroke: rgba(185, 140, 255, .14); stroke-width: 14; stroke-linecap: round; }
+.jw-trail-line { fill: none; stroke: rgba(201, 179, 255, .55); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 9; }
+.jw-plat { fill: rgba(185, 140, 255, .08); stroke: rgba(185, 140, 255, .35); stroke-width: 1; }
+.jw-plat.is-current { fill: rgba(93, 228, 199, .08); stroke: rgba(93, 228, 199, .45); }
+
+/* Experion bubble: the active role lights up as the outfit changes */
+.jw-path b { font-weight: 500; color: #8f86a6; transition: color .3s ease; }
+.jw-path b.is-on { color: #fff; font-weight: 700; }
+
+/* Final transformation flourish at the current position (plays once on arrival) */
+.jw-ring {
+  position: absolute; left: -2.6rem; bottom: .4rem; width: 5.2rem; height: 5.2rem; border-radius: 50%;
+  border: 1px solid rgba(93, 228, 199, .7); opacity: 0; pointer-events: none;
+}
+.jw.is-current:not(.is-walking) .jw-ring { animation: jw-ring 1.2s ease-out 1; }
+.jw.is-current:not(.is-walking) .jw-char { animation: jw-pop .7s ease-out 1; }
+@keyframes jw-ring { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes jw-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.jw-char { transform-origin: 50% 100%; }
+
+/* Wider centre lane so the trail can wind between the cards and beside the pins */
+@media (min-width: 761px) {
+  .roadmap.jw-trail-on .milestone--left { padding-right: 9rem; }
+  .roadmap.jw-trail-on .milestone--right { padding-left: 9rem; }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .roadmap.jw-trail-on .milestone--left { padding-right: 7.6rem; }
+  .roadmap.jw-trail-on .milestone--right { padding-left: 7.6rem; }
+}
+@media (max-width: 760px) {
+  .roadmap.jw-trail-on .milestone { padding-left: 8.4rem; }
+  .jw-trail-base { stroke-width: 10; }
+  .jw-ring { left: -1.8rem; width: 3.6rem; height: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jw-ring, .jw-char { animation: none !important; }
+}
+
+/* Fix: on mobile the reveal transform outranked `.ms-in`, leaving cards shifted 2rem right (overflowing the viewport). */
+.roadmap .milestone.ms-hidden.ms-in { transform: none; }

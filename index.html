@@ -31,6 +31,12 @@
   <link rel="stylesheet" href="css/guestbook.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="css/identity.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/journey-walker.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme-pro.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
 </head>
 
@@ -82,6 +88,7 @@
               <a href="#home" class="nav-link scroll-link">Home</a>
               <a href="#about" class="nav-link scroll-link">About</a>
               <a href="#expertise" class="nav-link scroll-link">Expertise</a>
+              <a href="#testrun" class="nav-link scroll-link">Process</a>
               <a href="#experience" class="nav-link scroll-link">Experience</a>
               <a href="#services" class="nav-link scroll-link">Projects</a>
               <a href="#skills" class="nav-link scroll-link">Skills</a>
@@ -135,6 +142,11 @@
       My focus is <strong>Performance Testing</strong> &mdash; finding bottlenecks and keeping
       applications stable under pressure &mdash; backed by Manual, Functional and Automation testing.
     </p>
+    <p class="sig-readout" aria-label="Testing disciplines: Performance, Manual, Functional, API, Accessibility, Automation">
+      <span class="sig-prompt" aria-hidden="true">assert</span>
+      <span class="sig-word" id="sig-word" aria-hidden="true">Performance</span>
+      <span class="sig-status" aria-hidden="true">✓ passed</span>
+    </p>
     <div class="hero-tags" aria-label="Specializations">
       <span class="hero-tag hero-tag--primary">Performance Testing</span>
       <span class="hero-tag">Manual &amp; Functional</span>
@@ -159,6 +171,92 @@
 
 
 </section>
+
+  <!-- Recruiter overview: credibility, performance snapshot, stack, featured case study -->
+  <section class="ov" id="overview" aria-label="Professional overview">
+    <div class="container">
+      <ul class="ov-stats">
+        <li class="ov-stat">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <span class="ov-num" data-count="500">500</span>
+          <span class="ov-label">Max concurrent users load-tested<br><small>JMeter · BlazeMeter</small></span>
+        </li>
+        <li class="ov-stat">
+          <i class="fas fa-robot" aria-hidden="true"></i>
+          <span class="ov-num" data-count="50" data-suffix="+">50+</span>
+          <span class="ov-label">Katalon regression scripts<br><small>developed &amp; maintained</small></span>
+        </li>
+        <li class="ov-stat">
+          <i class="fas fa-briefcase" aria-hidden="true"></i>
+          <span class="ov-num" data-count="3" data-suffix=" yrs">4 yrs</span>
+          <span class="ov-label">QA experience<br><small>since Dec 2022</small></span>
+        </li>
+      </ul>
+
+      <div class="ov-grid">
+        <!-- Performance Testing snapshot (illustrative demo) -->
+        <article class="ov-card ov-dash" aria-labelledby="ov-dash-title">
+          <header class="ov-dash-head">
+            <div>
+              <h2 id="ov-dash-title" class="ov-h">Performance Testing</h2>
+              <p class="ov-sub">Apache JMeter · BlazeMeter</p>
+            </div>
+            <span class="ov-demo" title="Illustrative chart: not real test results"><span class="ov-demo-dot" aria-hidden="true"></span>Demo · illustrative data</span>
+          </header>
+          <figure class="ov-chart">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Illustrative response-time curve during a load ramp-up. Demo only, no real values.">
+              <path class="ov-users" id="ov-users" d=""></path>
+              <path class="ov-rt" id="ov-rt" d=""></path>
+            </svg>
+            <figcaption><span class="k k--rt"></span>Response time <span class="k k--u"></span>Virtual users <em>· shape only, no real values</em></figcaption>
+          </figure>
+          <ul class="ov-metrics">
+            <li><i class="fas fa-user-friends"></i><span>Concurrent user simulation</span><b>up to 500</b></li>
+            <li><i class="fas fa-stopwatch"></i><span>Response time analysis</span></li>
+            <li><i class="fas fa-exchange-alt"></i><span>Throughput monitoring</span></li>
+            <li><i class="fas fa-search-location"></i><span>Bottleneck identification</span></li>
+          </ul>
+        </article>
+
+        <!-- Technology stack preview -->
+        <article class="ov-card ov-stack" aria-labelledby="ov-stack-title">
+          <h2 id="ov-stack-title" class="ov-h">Tech Stack</h2>
+          <div class="ov-cat">
+            <h3>Performance Testing</h3>
+            <ul class="ov-badges"><li>Apache JMeter</li><li>BlazeMeter</li></ul>
+          </div>
+          <div class="ov-cat">
+            <h3>API &amp; Functional Testing</h3>
+            <ul class="ov-badges"><li>Postman</li><li>Jira</li><li>Xray</li></ul>
+          </div>
+          <div class="ov-cat">
+            <h3>Automation Testing</h3>
+            <ul class="ov-badges"><li>Katalon Studio</li><li class="is-learning">Playwright with Python <small>developing</small></li></ul>
+          </div>
+          <div class="ov-cat">
+            <h3>Accessibility &amp; Compatibility</h3>
+            <ul class="ov-badges"><li>JAWS Screen Reader</li><li>BrowserStack</li></ul>
+          </div>
+          <a href="#skills" class="ov-more">All skills <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+
+      <!-- Featured case study (from Experion Technologies experience) -->
+      <article class="ov-card ov-case" aria-labelledby="ov-case-title">
+        <span class="ov-kicker"><i class="fas fa-star" aria-hidden="true"></i> Featured case study</span>
+        <h2 id="ov-case-title" class="ov-h">Load &amp; Performance Testing: EdTech and Healthcare Applications</h2>
+        <dl class="ov-case-grid">
+          <div><dt>Context</dt><dd>Experion Technologies · Agile Scrum teams</dd></div>
+          <div><dt>Domain</dt><dd>EdTech &amp; Healthcare web and mobile applications</dd></div>
+          <div><dt>Objective</dt><dd>Check how the applications behave under concurrent load and find where performance degrades</dd></div>
+          <div><dt>Tools</dt><dd>Apache JMeter · BlazeMeter</dd></div>
+          <div><dt>Workload</dt><dd>100&ndash;500 concurrent virtual users</dd></div>
+          <div><dt>Key observations</dt><dd>Analysed response times under load, identified performance bottlenecks and reported them to the development team</dd></div>
+        </dl>
+        <button type="button" class="ov-case-link" data-open-exp="experion">Explore the full experience <span aria-hidden="true">&rarr;</span></button>
+      </article>
+    </div>
+  </section>
 
   <!-- Main  -->
 
@@ -396,6 +494,62 @@
     </div>
   </section>
 
+
+  <!-- Test Run — scroll-driven workflow story (identity layer) -->
+  <section class="section testrun" id="testrun" aria-labelledby="testrun-title">
+    <div class="title">
+      <h1 id="testrun-title">How I <span>Test</span></h1>
+    </div>
+    <p class="testrun-intro container">Scroll through a test run. Each stage is a step I take on real projects, from first read of the requirements to the final report.</p>
+
+    <div class="tr-track container" id="tr-track">
+      <div class="tr-sticky">
+        <div class="tr-console" aria-hidden="true">
+          <div class="tr-console-bar"><span></span><span></span><span></span><em>test-run · build #2026</em></div>
+          <div class="tr-gauge">
+            <svg viewBox="0 0 120 120"><circle class="tr-gauge-bg" cx="60" cy="60" r="52"></circle><circle class="tr-gauge-fg" id="tr-gauge-fg" cx="60" cy="60" r="52"></circle></svg>
+            <div class="tr-gauge-num"><b id="tr-pct">0</b><small>% run</small></div>
+          </div>
+          <ol class="tr-log" id="tr-log"></ol>
+        </div>
+      </div>
+      <ol class="tr-stages">
+        <li class="tr-stage" data-log="read requirements &amp; acceptance criteria|map high-risk workflows">
+          <span class="tr-num">01</span><h3>Understand</h3>
+          <p>Read the requirements and acceptance criteria, then work out where the risk is before writing a single case.</p>
+        </li>
+        <li class="tr-stage" data-log="design functional &amp; regression cases|link cases to requirements in Xray">
+          <span class="tr-num">02</span><h3>Design</h3>
+          <p>Turn behaviour into functional, regression and exploratory cases, each one traceable back to a requirement.</p>
+        </li>
+        <li class="tr-stage" data-log="run cross-browser checks · BrowserStack|API checks · Postman|screen-reader pass · JAWS">
+          <span class="tr-num">03</span><h3>Execute</h3>
+          <p>Manual and functional passes across browsers and devices, API checks in Postman, and accessibility checks with JAWS.</p>
+        </li>
+        <li class="tr-stage" data-log="ramp up to 500 virtual users · JMeter|analyse response times &amp; throughput|flag bottlenecks to developers">
+          <span class="tr-num">04</span><h3>Load</h3>
+          <p>My specialism. JMeter and BlazeMeter scenarios ramp up concurrent users so I can find the point where the system starts to struggle.</p>
+        </li>
+        <li class="tr-stage" data-log="Katalon regression suite · 50+ scripts|Playwright with Python · learning">
+          <span class="tr-num">05</span><h3>Automate</h3>
+          <p>Repetitive regression becomes scripts in Katalon and Playwright, so each release gets checked the same way.</p>
+        </li>
+        <li class="tr-stage" data-log="log reproducible defects · Jira|support release validation">
+          <span class="tr-num">06</span><h3>Report</h3>
+          <p>Clear, reproducible bug reports and a release summary that developers and stakeholders can act on.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="cov container" aria-label="Testing coverage across disciplines">
+      <article class="cov-cell cov-cell--lead" style="--lvl:.95"><span class="cov-tag">core</span><h3>Performance</h3><p>Load, stress, spike, endurance · JMeter, BlazeMeter</p><i class="cov-bar"></i></article>
+      <article class="cov-cell" style="--lvl:.9"><h3>Manual</h3><p>Exploratory, smoke, sanity, UAT · Jira, Xray</p><i class="cov-bar"></i></article>
+      <article class="cov-cell" style="--lvl:.88"><h3>Functional</h3><p>Workflows, regression, cross-browser · BrowserStack</p><i class="cov-bar"></i></article>
+      <article class="cov-cell" style="--lvl:.75"><h3>API</h3><p>Status, schema and contract checks · Postman</p><i class="cov-bar"></i></article>
+      <article class="cov-cell" style="--lvl:.72"><h3>Accessibility</h3><p>Keyboard, focus, screen readers · JAWS</p><i class="cov-bar"></i></article>
+      <article class="cov-cell" style="--lvl:.6"><h3>Automation</h3><p>UI regression scripts · Katalon, Playwright</p><i class="cov-bar"></i></article>
+    </div>
+  </section>
 
   <!-- Career Journey -->
   <section class="section journey" id="experience">
@@ -802,8 +956,16 @@
           <span class="content">
             <h3>Email</h3>
             <a href="mailto:manibabu20000@outlook.com">manibabu20000@outlook.com</a>
-            <a href="mailto:Manixnarayanan@gmail.com">Manixnarayanan@gmail.com</a>
           </span>
+        </div>
+
+        <div class="ov-avail">
+          <p class="ov-avail-role"><strong>Software Test Engineer</strong> · Performance Testing focus</p>
+          <p class="ov-avail-text">For relevant Software Test Engineer and Performance Testing opportunities, reach me directly:</p>
+          <p class="ov-avail-links">
+            <a href="https://www.linkedin.com/in/manikutty-babu/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="mailto:manibabu20000@outlook.com"><i class="fas fa-envelope"></i> Email</a>
+          </p>
         </div>
 
         <div class="icons1234">
@@ -816,7 +978,7 @@
       </div>
 
       <div class="right" data-aos="fade-up" data-aos-duration="1500">
-        <form action="https://formsubmit.co/Manixnarayanan@gmail.com" method="POST" class="form">
+        <form action="https://formsubmit.co/manibabu20000@outlook.com" method="POST" class="form">
           <h2>Message Me</h2>
           <div>
             <input type="text" name="name" aria-label="Name" placeholder="Name" required />
@@ -869,7 +1031,7 @@
             <p id="proj-modal-challenges"></p>
           </section>
         </div>
-        <a class="proj-modal-link" id="proj-modal-repo" href="https://github.com/eyesofnydh" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+        <!-- <a class="proj-modal-link" id="proj-modal-repo" href="https://github.com/eyesofnydh" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a> -->
       </div>
     </div>
   </div>
@@ -913,6 +1075,9 @@
 <script defer src="js/social-icons.js"></script>
 <script defer src="js/project-filter.js"></script>
 <script defer src="js/premium.js"></script>
+<script defer src="js/identity.js"></script>
+<script defer src="js/overview.js"></script>
+<script defer src="js/journey-walker.js"></script>
 
 
 

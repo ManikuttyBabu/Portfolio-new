@@ -1,0 +1,128 @@
+/* Recruiter overview layer. 1rem = 10px. Restrained: glass cards, no neon. */
+.ov { padding: 5rem 0 3rem; position: relative; }
+.ov .container { display: grid; gap: 2.4rem; }
+
+.ov-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(201, 179, 255, 0.14);
+  border-radius: 1.6rem;
+  backdrop-filter: blur(8px);
+  padding: 2.4rem;
+  min-width: 0;
+}
+.ov-h { font: 600 2rem/1.25 'Space Grotesk', sans-serif; color: #fff; margin: 0; }
+.ov-sub { font-size: 1.35rem; color: rgba(255, 255, 255, 0.6); margin: .4rem 0 0; }
+
+/* ---------- Credibility strip ---------- */
+.ov-stats {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(201, 179, 255, 0.14);
+  border-bottom: 1px solid rgba(201, 179, 255, 0.14);
+}
+.ov-stat {
+  display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 1.4rem;
+  padding: 2rem 2.4rem;
+}
+.ov-stat + .ov-stat { border-left: 1px solid rgba(201, 179, 255, 0.14); }
+.ov-stat > i { color: #c9b3ff; font-size: 1.6rem; opacity: .85; }
+.ov-num {
+  font: 600 3rem/1 'Space Grotesk', sans-serif; color: #fff; font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+}
+.ov-label { font-size: 1.35rem; line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
+.ov-label small { font-size: 1.15rem; color: rgba(255, 255, 255, 0.5); }
+
+/* ---------- Grid: dashboard + stack ---------- */
+.ov-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.4rem; }
+
+/* Dashboard */
+.ov-dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.2rem; flex-wrap: wrap; }
+.ov-demo {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font: 500 1.15rem/1 'JetBrains Mono', Consolas, monospace; letter-spacing: .04em;
+  color: #e8dcff; padding: .6rem 1rem; border-radius: 999px;
+  border: 1px dashed rgba(201, 179, 255, 0.4); background: rgba(201, 179, 255, 0.06);
+}
+.ov-demo-dot { width: .8rem; height: .8rem; border-radius: 50%; background: #c9b3ff; }
+.ov-chart {
+  margin: 2rem 0 1.6rem; padding: 1.4rem 1.4rem 1rem; border-radius: 1.2rem;
+  background: rgba(8, 8, 14, 0.6); border: 1px solid rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+.ov-chart svg { display: block; width: 100%; height: 12rem; overflow: visible; }
+.ov-users { fill: none; stroke: rgba(201, 179, 255, 0.45); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.ov-rt { fill: none; stroke: #5de4e7; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ov-chart figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; font-size: 1.2rem; color: rgba(255,255,255,.6); }
+.ov-chart figcaption em { color: rgba(255,255,255,.4); }
+.k { display: inline-block; width: 1.6rem; height: 2px; margin-left: .6rem; }
+.k:first-child { margin-left: 0; }
+.k--rt { background: #5de4e7; }
+.k--u { background: repeating-linear-gradient(90deg, #c9b3ff 0 4px, transparent 4px 8px); }
+
+.ov-metrics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ov-metrics li {
+  display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.4rem; border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 1.35rem; color: rgba(255, 255, 255, 0.85);
+}
+.ov-metrics i { color: #c9b3ff; width: 1.6rem; text-align: center; }
+.ov-metrics b { margin-left: auto; font-weight: 600; color: #5de4e7; white-space: nowrap; }
+
+/* Stack */
+.ov-stack { display: flex; flex-direction: column; gap: 1.6rem; }
+.ov-cat h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(201, 179, 255, 0.75); margin: 0 0 .8rem; }
+.ov-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.ov-badges li {
+  font-size: 1.3rem; color: #f2ecff; padding: .6rem 1.2rem; border-radius: .8rem;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(201, 179, 255, 0.18);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.ov-badges li:hover { border-color: rgba(93, 228, 231, 0.55); background: rgba(93, 228, 231, 0.06); transform: translateY(-1px); }
+.ov-badges li.is-learning { border-style: dashed; }
+.ov-badges small { font-size: 1.05rem; color: rgba(255,255,255,.5); margin-left: .4rem; }
+.ov-more { margin-top: auto; align-self: flex-start; font-size: 1.4rem; font-weight: 600; color: #5de4e7; }
+.ov-more:hover { text-decoration: underline; }
+
+/* Featured case study */
+.ov-kicker { display: inline-flex; gap: .6rem; align-items: center; font-size: 1.2rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5de4e7; margin-bottom: 1rem; }
+.ov-case .ov-h { font-size: clamp(2rem, 2.4vw, 2.6rem); }
+.ov-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 2.4rem; margin: 2rem 0; }
+.ov-case-grid dt { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(201, 179, 255, 0.7); margin-bottom: .4rem; }
+.ov-case-grid dd { margin: 0; font-size: 1.45rem; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+.ov-case-link {
+  font: inherit; font-size: 1.4rem; font-weight: 600; cursor: pointer;
+  color: #0b0b11; background: linear-gradient(90deg, #c9b3ff, #5de4e7);
+  border: 0; border-radius: .9rem; padding: 1rem 1.8rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ov-case-link:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(93, 228, 231, 0.2); }
+.ov-case-link:focus-visible, .ov-more:focus-visible, .ov-avail a:focus-visible { outline: 2px solid #5de4e7; outline-offset: 3px; }
+
+/* Availability (contact) */
+.ov-avail {
+  margin: 2rem 0; padding: 1.6rem 1.8rem; border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(201, 179, 255, 0.16);
+  display: block !important;
+}
+.ov-avail p { margin: 0; font-size: 1.4rem; line-height: 1.55; color: rgba(255,255,255,.75); }
+.ov-avail-role { color: #fff !important; margin-bottom: .4rem !important; }
+.ov-avail-links { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: 1rem !important; }
+.ov-avail-links a { color: #5de4e7; font-weight: 600; display: inline-flex; gap: .6rem; align-items: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .ov-grid { grid-template-columns: minmax(0, 1fr); }
+  .ov-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ov-stats { grid-template-columns: minmax(0, 1fr); }
+  .ov-stat + .ov-stat { border-left: 0; border-top: 1px solid rgba(201, 179, 255, 0.14); }
+  .ov-stat { padding: 1.6rem .4rem; }
+  .ov-metrics, .ov-case-grid { grid-template-columns: minmax(0, 1fr); }
+  .ov-card { padding: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-badges li, .ov-case-link { transition: none; }
+}
