@@ -25,7 +25,7 @@ for (const file of ['index.js', ...fs.readdirSync(path.join(root, 'js')).map(nam
 }
 fs.mkdirSync(output, { recursive: true });
 // Only publish the static site, never repository metadata or test scripts.
-for (const entry of ['index.html', 'index.js', 'style.css', 'css', 'js', 'images', 'icons', 'sound']) {
+for (const entry of ['index.html', 'index.js', 'style.css', 'css', 'js', 'images', 'sound']) {
   fs.cpSync(path.join(root, entry), path.join(output, entry), { recursive: true });
 }
 console.log('Build validated and written to dist/');

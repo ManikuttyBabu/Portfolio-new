@@ -220,7 +220,6 @@
       challengesTitle: document.getElementById('proj-modal-challenges-title'),
       loads: document.getElementById('proj-modal-loads'),
       loadsBlock: document.getElementById('proj-modal-loads-block'),
-      repo: document.getElementById('proj-modal-repo'),
       dialog: modal.querySelector('.proj-modal-dialog'),
       closeBtn: modal.querySelector('.proj-modal-close')
     };
@@ -250,7 +249,6 @@
       if (el.challengesTitle) el.challengesTitle.textContent = d.notesTitle || 'Notes';
       if (d.challenges) { el.challenges.textContent = d.challenges; el.challengesBlock.hidden = false; }
       else { el.challengesBlock.hidden = true; }
-      if (el.repo && d.repo) el.repo.href = d.repo;
       modal.hidden = false;
       document.body.classList.add('dialog-open');
       requestAnimationFrame(function () {

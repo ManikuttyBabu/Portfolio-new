@@ -72,31 +72,6 @@
     }, 2600);
   })();
 
-  /* 4 · Hero latency waveform (live-ish response-time trace under an SLA line) */
-  (function wave() {
-    var path = document.getElementById('sig-line');
-    if (!path) return;
-    var pts = [], n = 60, t = 0;
-    for (var k = 0; k < n; k++) pts.push(42);
-    function sample() {
-      t++;
-      var base = 42 + Math.sin(t / 7) * 5;
-      var spike = Math.random() < 0.05 ? -(16 + Math.random() * 10) : 0;
-      return Math.max(6, Math.min(56, base + (Math.random() - 0.5) * 8 + spike));
-    }
-    function draw() {
-      var step = 600 / (n - 1), d = 'M0 ' + pts[0].toFixed(1);
-      for (var k = 1; k < n; k++) d += ' L' + (k * step).toFixed(1) + ' ' + pts[k].toFixed(1);
-      path.setAttribute('d', d);
-    }
-    draw();
-    if (reduce) return;
-    setInterval(function () {
-      if (document.hidden) return;
-      pts.shift(); pts.push(sample()); draw();
-    }, 120);
-  })();
-
   /* 5 · Test Run scroll story */
   (function testRun() {
     var track = document.getElementById('tr-track');
