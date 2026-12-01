@@ -132,3 +132,10 @@ html:not(.hero-in) .hero-cta .hero-btn--icon { opacity: 0; }
 }
 #myr-dino-game:focus, #myr-dino-game:focus-visible, #myr-dino-game *:focus { outline: none !important; box-shadow: none !important; }
 #myr-dino-game::selection, #myr-dino-game *::selection { background: transparent; }
+
+/* Contact form: hidden spam trap, sending state and inline result */
+.form .form-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.form button.is-sending { opacity: .7; cursor: progress; }
+.form .form-status { margin: 1.2rem 0 0; font-size: 1.4rem; line-height: 1.5; min-height: 2.1rem; }
+.form .form-status.is-ok { color: var(--pro-ok) !important; }
+.form .form-status.is-error { color: #b3261e !important; }
