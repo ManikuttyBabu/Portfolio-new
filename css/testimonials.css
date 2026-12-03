@@ -44,10 +44,11 @@
 .tm-quote { margin: 0 0 22px; }
 .tm-quote p { font-size: 14.5px; }
 .tm-full { display: none; }
-.tm-more { display: inline; padding: 0; border: 0; background: none; cursor: pointer; color: #d9622b; font: inherit; font-weight: 600;
-  text-decoration: underline; text-decoration-color: rgba(217,98,43,.35); text-underline-offset: 3px; white-space: nowrap; transition: color .2s, text-decoration-color .2s; }
-.tm-more:hover { color: #b54a18; text-decoration-color: currentColor; }
-.tm-more:focus-visible { outline: 2px solid #d9622b; outline-offset: 2px; border-radius: 3px; }
+.tm-more { display: inline; padding: 0; border: 0; background: none; cursor: pointer; color: inherit;
+  font-family: var(--pro-serif, Georgia, serif); font-style: italic; font-weight: 600; font-size: 1.05em; line-height: inherit;
+  text-decoration: underline; text-decoration-color: rgba(86,84,102,.35); text-underline-offset: 3px; white-space: nowrap; transition: color .2s, text-decoration-color .2s; }
+.tm-more:hover { color: var(--pro-text, #17161f); text-decoration-color: currentColor; }
+.tm-more:focus-visible { outline: 2px solid var(--pro-accent, #4b3bb0); outline-offset: 2px; border-radius: 3px; }
 .tm-card .tm-who { margin-top: auto; }
 .tm-avatar { width: 44px; height: 44px; font-size: 14px; }
 @media (max-width: 820px) { .tm-card { padding: 28px 20px 20px; } .tm-card::before { left: 20px; right: 20px; } }
